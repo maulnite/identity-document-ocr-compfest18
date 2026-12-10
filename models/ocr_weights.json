@@ -1,0 +1,22 @@
+{
+  "models": [
+    {
+      "task": "det",
+      "filename": "PP-OCRv6_det_medium.onnx",
+      "bytes": 62119454,
+      "sha256": "92078b7355007ccfffcd4c8cd441a3afd4538904d06881b29a155e1e679907c2",
+      "source_url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.9.2/onnx/PP-OCRv6/det/PP-OCRv6_det_medium.onnx"
+    },
+    {
+      "task": "rec",
+      "filename": "PP-OCRv6_rec_medium.onnx",
+      "bytes": 76629984,
+      "sha256": "eef444829dbbe18d7fea59a3f6eb75647518d2b3a9568d27c92e42940204894b",
+      "source_url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.9.2/onnx/PP-OCRv6/rec/PP-OCRv6_rec_medium.onnx"
+    }
+  ],
+  "architecture": "PP-OCRv6 medium detector and recognizer",
+  "runtime": "RapidOCR 3.9.2 / ONNX Runtime CPU",
+  "origin": "pretrained upstream weights; no OCR fine-tuning in this portfolio",
+  "license_source": "https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE"
+}

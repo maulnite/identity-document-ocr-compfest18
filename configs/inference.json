@@ -1,0 +1,7 @@
+{
+  "size": "medium",
+  "max_image_side": 1600,
+  "detector_max_side": 960,
+  "recognition_batch_size": 8,
+  "cpu_threads": 2
+}

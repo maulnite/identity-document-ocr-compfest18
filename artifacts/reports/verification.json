@@ -1,0 +1,71 @@
+{
+  "verified_at_utc": "2026-12-10T06:59:30.072945+00:00",
+  "verification": "passed",
+  "source_sha256": "387a39306808c046280551fba627ab6d5c976c52ac9029a9ae8628fe26f49bbb",
+  "tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "original_archive": {
+    "verification": "passed",
+    "original_files": 896,
+    "original_bytes": 407964518,
+    "labeled_records": 632,
+    "address_present_records": 112
+  },
+  "notebooks": [
+    {
+      "path": "notebooks/03_image_inference.ipynb",
+      "executed_code_cells": 5
+    },
+    {
+      "path": "notebooks/02_experiment_journal.ipynb",
+      "executed_code_cells": 6
+    },
+    {
+      "path": "notebooks/01_project_overview.ipynb",
+      "executed_code_cells": 7
+    }
+  ],
+  "research_reproduction": {
+    "passed": true,
+    "records": 732,
+    "columns": 100,
+    "full_dataframe_parity_test": true,
+    "metrics": {
+      "Name EM": 0.4620253164556962,
+      "DOB EM": 0.7041139240506329,
+      "Address EM": 0.8370253164556962,
+      "Macro Field EM": 0.6677215189873418,
+      "Full Record Accuracy": 0.37658227848101267,
+      "CER": 1.3494826561936044,
+      "Normalized Edit Similarity": 0.8128289396267371,
+      "Labeled N": 632,
+      "Address-present N": 112,
+      "Address-present EM": 0.25,
+      "Address-present similarity": 0.832689387102676
+    }
+  },
+  "raw_image_diagnostic": {
+    "records": 24,
+    "routes": {
+      "UNKNOWN_ROUTE": 8,
+      "MYKAD": 5,
+      "EU_DRIVING_LICENSE": 3,
+      "MRZ_DOCUMENT": 3,
+      "CHILE_ID": 1,
+      "HK_MAINLAND_PERMIT": 1,
+      "CZECH_ID": 1,
+      "SPAIN_ID": 1,
+      "UKRAINE_PASSPORT": 1
+    },
+    "model_artifact_matches_published_ranker": true
+  },
+  "model_reload": "passed",
+  "scope": "Rebuilt package, frozen-evidence research replay, and 24-image raw development diagnostic; not a full OCR/Siamese retraining or unseen-identity evaluation.",
+  "github_actions": {
+    "status": "template_only",
+    "reason": "Publishing OAuth access lacks workflow scope; no remote CI success is claimed.",
+    "template": "automation/github-actions-checks.yml"
+  }
+}

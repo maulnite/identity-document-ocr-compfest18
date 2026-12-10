@@ -1,0 +1,184 @@
+[
+  {
+    "order": 1,
+    "id": "hybrid_ocr_linking",
+    "title": "Hybrid OCR dan identity linking",
+    "description": "OCR tiga representasi input dan eksplorasi Siamese linking.",
+    "status": "frozen_inputs"
+  },
+  {
+    "order": 2,
+    "id": "visual_document_linking",
+    "title": "Visual document linking",
+    "description": "DINOv2 sebagai complementary visual identity evidence.",
+    "status": "historical_source"
+  },
+  {
+    "order": 3,
+    "id": "face_identity_evidence",
+    "title": "Face identity evidence",
+    "description": "YOLO-face dan ArcFace untuk identity-linking experiments.",
+    "status": "historical_source"
+  },
+  {
+    "order": 4,
+    "id": "fuzzy_address_consensus",
+    "title": "Fuzzy address consensus",
+    "description": "Menggabungkan address predictions melalui fuzzy/embedding agreement.",
+    "status": "historical_source"
+  },
+  {
+    "order": 5,
+    "id": "address_region_ocr",
+    "title": "Address region OCR",
+    "description": "Targeted OCR berdasarkan geometri address ROI.",
+    "status": "historical_source"
+  },
+  {
+    "order": 6,
+    "id": "weak_address_span_selection",
+    "title": "Weak address-span selection",
+    "description": "Pemilihan spans dengan weak supervision.",
+    "status": "historical_source"
+  },
+  {
+    "order": 7,
+    "id": "address_template_audit",
+    "title": "Address template audit",
+    "description": "Audit template dan residual address errors.",
+    "status": "historical_source"
+  },
+  {
+    "order": 8,
+    "id": "supervised_address_ranking",
+    "title": "Supervised address ranking",
+    "description": "Supervised candidate ranker untuk MyKad addresses.",
+    "status": "historical_source"
+  },
+  {
+    "order": 9,
+    "id": "address_format_consensus",
+    "title": "Address format consensus",
+    "description": "Normalisasi format berdasarkan candidate agreement.",
+    "status": "historical_source"
+  },
+  {
+    "order": 10,
+    "id": "visual_evidence_guard",
+    "title": "Visual evidence guard",
+    "description": "Menolak repair yang dukungan OCR-nya lemah.",
+    "status": "historical_source"
+  },
+  {
+    "order": 11,
+    "id": "guarded_format_consensus",
+    "title": "Guarded format consensus",
+    "description": "Menggabungkan format repair dan evidence guard.",
+    "status": "historical_source"
+  },
+  {
+    "order": 12,
+    "id": "targeted_address_reocr",
+    "title": "Targeted address re-OCR",
+    "description": "GPU re-recognition pada address candidates.",
+    "status": "historical_source"
+  },
+  {
+    "order": 13,
+    "id": "format_only_guard",
+    "title": "Format-only guard",
+    "description": "Membatasi perubahan ke spacing/separators.",
+    "status": "historical_source"
+  },
+  {
+    "order": 14,
+    "id": "malaysian_address_reocr",
+    "title": "Malaysian address re-OCR",
+    "description": "Memperluas targeted OCR ke Malaysian address cards.",
+    "status": "historical_source"
+  },
+  {
+    "order": 15,
+    "id": "document_layout_specialists",
+    "title": "Document-layout specialists",
+    "description": "Country/layout parsers, field proposals, dan targeted OCR.",
+    "status": "frozen_inputs"
+  },
+  {
+    "order": 16,
+    "id": "generic_peer_consensus",
+    "title": "Generic peer consensus",
+    "description": "Leave-one-out consensus di dalam known groups/layouts.",
+    "status": "historical_source"
+  },
+  {
+    "order": 17,
+    "id": "spanish_name_components",
+    "title": "Spanish name components",
+    "description": "Component consensus untuk Spanish names.",
+    "status": "historical_source"
+  },
+  {
+    "order": 18,
+    "id": "chilean_birth_date_consensus",
+    "title": "Chilean birth-date consensus",
+    "description": "Cross-capture DOB consensus untuk Chilean IDs.",
+    "status": "historical_source"
+  },
+  {
+    "order": 19,
+    "id": "extended_template_consensus",
+    "title": "Extended template consensus",
+    "description": "Memperluas route-specific peer consensus.",
+    "status": "historical_source"
+  },
+  {
+    "order": 20,
+    "id": "permit_and_ukraine_consensus",
+    "title": "Permit and Ukraine consensus",
+    "description": "Frozen starting checkpoint bagi chain final.",
+    "status": "frozen_inputs"
+  },
+  {
+    "order": 21,
+    "id": "latin_name_prototype",
+    "title": "Latin-name prototype",
+    "description": "Eksplorasi pemilihan transliterasi Latin.",
+    "status": "historical_source"
+  },
+  {
+    "order": 22,
+    "id": "latin_name_selection",
+    "title": "Latin-name selection",
+    "description": "Route-specific gate dan non-regression check.",
+    "status": "reproduced"
+  },
+  {
+    "order": 23,
+    "id": "address_formatting",
+    "title": "Address formatting",
+    "description": "MyKad alpha-label/house-number separator repair.",
+    "status": "reproduced"
+  },
+  {
+    "order": 24,
+    "id": "name_span_ranking",
+    "title": "Name-span ranking",
+    "description": "RandomForest untuk satu atau dua OCR-line candidates.",
+    "status": "reproduced"
+  },
+  {
+    "order": 25,
+    "id": "route_peer_refinement",
+    "title": "Route peer refinement",
+    "description": "Fuzzy leave-one-out name medoids pada dua routes.",
+    "status": "reproduced"
+  },
+  {
+    "order": 26,
+    "id": "unknown_layout_consensus",
+    "title": "Unknown-layout consensus",
+    "description": "Peer name/DOB medoids untuk unknown Generic ID.",
+    "status": "reproduced"
+  }
+]

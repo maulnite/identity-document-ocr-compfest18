@@ -1,0 +1,71 @@
+{
+  "artifact": "name_ranker.joblib",
+  "sha256": "2db60c99e5ed054cd58d9a2cc06cdc2538cd56271577e88eb5b69e77ad12cd0b",
+  "format": "joblib",
+  "sklearn_version": "1.5.2",
+  "purpose": "MyKad name-span ranking from 15 geometry/confidence/text-shape features",
+  "feature_columns": [
+    "feature_0",
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6",
+    "feature_7",
+    "feature_8",
+    "feature_9",
+    "feature_10",
+    "feature_11",
+    "feature_12",
+    "feature_13",
+    "feature_14"
+  ],
+  "parameters": {
+    "n_estimators": 500,
+    "max_depth": 10,
+    "min_samples_leaf": 2,
+    "max_features": 0.8,
+    "n_jobs": 2,
+    "random_state": 61
+  },
+  "feature_descriptions": {
+    "feature_0": "line_count",
+    "feature_1": "mean_y / max_y",
+    "feature_2": "y_spread / max_y",
+    "feature_3": "mean_x / max_x",
+    "feature_4": "x_spread / max_x",
+    "feature_5": "mean_width / max_x",
+    "feature_6": "mean_height / max_y",
+    "feature_7": "mean_ocr_confidence",
+    "feature_8": "min(1, character_count / 80)",
+    "feature_9": "letter_fraction",
+    "feature_10": "digit_fraction",
+    "feature_11": "min(1, token_count / 8)",
+    "feature_12": "street_keyword_indicator",
+    "feature_13": "distance_from_identity_number_y / max_y",
+    "feature_14": "identity_number_anchor_available"
+  },
+  "training_documents": 74,
+  "candidate_spans": 1244,
+  "role": "holdout_validation",
+  "validation": {
+    "accepted": true,
+    "split": "identity-disjoint",
+    "seed": 61,
+    "train_documents": 74,
+    "validation_documents": 26,
+    "candidate_spans": 1244,
+    "baseline": {
+      "images": 26,
+      "exact_match": 0.15384615384615385,
+      "mean_similarity": 0.6181653447009023
+    },
+    "candidate": {
+      "images": 26,
+      "exact_match": 0.46153846153846156,
+      "mean_similarity": 0.952430143003487
+    }
+  },
+  "evaluation_scope": "Trained on the group-disjoint training partition only; used to generate holdout validation predictions."
+}

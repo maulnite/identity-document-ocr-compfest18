@@ -1,0 +1,177 @@
+{
+  "verification": "passed",
+  "run_type": "frozen-evidence reproduction",
+  "package_version": "0.1.0",
+  "created_at_utc": "2026-12-10T06:59:19.350095+00:00",
+  "python": "3.10.4",
+  "source_sha256": "387a39306808c046280551fba627ab6d5c976c52ac9029a9ae8628fe26f49bbb",
+  "input_artifacts": {
+    "baseline": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v22_final_permit_ukraine_consensus/predictions_released.parquet",
+      "bytes": 530918,
+      "sha256": "36e702447e12c1f758df2edea5f9596d39f9c5c4f44e212d62b8a6163d718ed6"
+    },
+    "field_proposals": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v17_per_layout_generic_mrz/field_proposals.csv",
+      "bytes": 20826,
+      "sha256": "5e4cc5096a83862a4a59d9be4ac03754972bc8893ae31de166002967529c8202"
+    },
+    "ocr_raw": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v3_stable/ocr_raw.parquet",
+      "bytes": 505092,
+      "sha256": "71d2f3dbd23b2976cc085b8b4aa9ed986de96bcce978e788a80b2959ea426953"
+    },
+    "ocr_gray": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v3_stable/ocr_gray.parquet",
+      "bytes": 508648,
+      "sha256": "a3cc10669b2b4b516477ba9d42f0bc95e8692f91cfd63a8102bec447eb7201e6"
+    },
+    "ocr_gray_clahe": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v3_stable/ocr_gray_clahe.parquet",
+      "bytes": 524806,
+      "sha256": "9d79bbe3efffc1ad7d13be7243a3c46032f1a89ae69bd1b407a5944b8dfc3b80"
+    },
+    "reference_peer": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_released.parquet",
+      "bytes": 530063,
+      "sha256": "defd7187d03f079f6e26b2678a6566b8de6588677f4a40d4ac9acd98126f8bc6"
+    },
+    "reference_peer_metrics": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/reference_outputs/results_v27_fuzzy_peer_medoid_names/metrics.json",
+      "bytes": 619,
+      "sha256": "d610589366119b45f273b460a16d764644110b6e3254933472f141ea2ed8ca23"
+    },
+    "reference_final": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v28_generic_unknown_peer_consensus/predictions_released.parquet",
+      "bytes": 527936,
+      "sha256": "f3db6014acde3d167751b3e74fb5876887b6359dbab813a8ad4ceb13fc8014dc"
+    },
+    "reference_final_metrics": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v28_generic_unknown_peer_consensus/metrics.json",
+      "bytes": 629,
+      "sha256": "ba3e989e206b7c683fd9a986b9e30f800cc54f9b4e70a5867d71b72567a9e537"
+    },
+    "official_test": {
+      "path": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results/test_predictions.csv",
+      "bytes": 3927,
+      "sha256": "d30030f546124d12c6c7e514b8dc702b3631dcf209f8b00a91532400aac60624"
+    }
+  },
+  "stages": [
+    {
+      "stage": "latin_name_selection",
+      "metrics": {
+        "Name EM": 0.4050632911392405,
+        "DOB EM": 0.6962025316455697,
+        "Address EM": 0.810126582278481,
+        "Macro Field EM": 0.6371308016877637,
+        "Full Record Accuracy": 0.34810126582278483,
+        "CER": 1.3793206227345043,
+        "Normalized Edit Similarity": 0.7760800745817329,
+        "Labeled N": 632,
+        "Address-present N": 112,
+        "Address-present EM": 0.09821428571428571,
+        "Address-present similarity": 0.8258131218170687
+      },
+      "accepted": true
+    },
+    {
+      "stage": "address_formatting",
+      "metrics": {
+        "Name EM": 0.4050632911392405,
+        "DOB EM": 0.6962025316455697,
+        "Address EM": 0.8370253164556962,
+        "Macro Field EM": 0.6460970464135021,
+        "Full Record Accuracy": 0.3575949367088608,
+        "CER": 1.3789184453132706,
+        "Normalized Edit Similarity": 0.7764862674678026,
+        "Labeled N": 632,
+        "Address-present N": 112,
+        "Address-present EM": 0.25,
+        "Address-present similarity": 0.832689387102676
+      },
+      "accepted": true
+    },
+    {
+      "stage": "name_span_ranking",
+      "metrics": {
+        "Name EM": 0.4620253164556962,
+        "DOB EM": 0.6962025316455697,
+        "Address EM": 0.8370253164556962,
+        "Macro Field EM": 0.6650843881856541,
+        "Full Record Accuracy": 0.37658227848101267,
+        "CER": 1.3620126412169578,
+        "Normalized Edit Similarity": 0.7933920715641153,
+        "Labeled N": 632,
+        "Address-present N": 112,
+        "Address-present EM": 0.25,
+        "Address-present similarity": 0.832689387102676
+      },
+      "accepted": true
+    },
+    {
+      "stage": "route_peer_refinement",
+      "metrics": {
+        "Name EM": 0.4620253164556962,
+        "DOB EM": 0.6962025316455697,
+        "Address EM": 0.8370253164556962,
+        "Macro Field EM": 0.6650843881856541,
+        "Full Record Accuracy": 0.37658227848101267,
+        "CER": 1.3580734270819368,
+        "Normalized Edit Similarity": 0.7970206430331956,
+        "Labeled N": 632,
+        "Address-present N": 112,
+        "Address-present EM": 0.25,
+        "Address-present similarity": 0.832689387102676
+      },
+      "accepted": true
+    },
+    {
+      "stage": "unknown_layout_consensus",
+      "metrics": {
+        "Name EM": 0.4620253164556962,
+        "DOB EM": 0.7041139240506329,
+        "Address EM": 0.8370253164556962,
+        "Macro Field EM": 0.6677215189873418,
+        "Full Record Accuracy": 0.37658227848101267,
+        "CER": 1.3494826561936044,
+        "Normalized Edit Similarity": 0.8128289396267371,
+        "Labeled N": 632,
+        "Address-present N": 112,
+        "Address-present EM": 0.25,
+        "Address-present similarity": 0.832689387102676
+      },
+      "accepted": true
+    }
+  ],
+  "final_metrics": {
+    "Name EM": 0.4620253164556962,
+    "DOB EM": 0.7041139240506329,
+    "Address EM": 0.8370253164556962,
+    "Macro Field EM": 0.6677215189873418,
+    "Full Record Accuracy": 0.37658227848101267,
+    "CER": 1.3494826561936044,
+    "Normalized Edit Similarity": 0.8128289396267371,
+    "Labeled N": 632,
+    "Address-present N": 112,
+    "Address-present EM": 0.25,
+    "Address-present similarity": 0.832689387102676
+  },
+  "reference_checks": [
+    {
+      "reference": "retained route-peer release",
+      "records": 732,
+      "prediction_and_metric_columns": 11,
+      "passed": true
+    },
+    {
+      "reference": "retained final research release",
+      "records": 732,
+      "prediction_and_metric_columns": 11,
+      "passed": true
+    }
+  ],
+  "official_test_sha256": "d30030f546124d12c6c7e514b8dc702b3631dcf209f8b00a91532400aac60624",
+  "duration_seconds": 14.493,
+  "scope": "Known label-derived peer groups; final refit benchmark is not unseen-identity performance. No raw OCR is run here."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "source": "archive/legacy/pipeline/identity_ocr_compfest18.py",
+    "sha256": "9e659dafade91daef494e4d0bf7df6366638ab5cc30fcb039dde3153078b2930",
+    "ported_symbols": [
+      "output_text",
+      "metric_text",
+      "comparison_text",
+      "MONTHS",
+      "MONTH_RE",
+      "DATE_PATTERNS",
+      "normalize_date"
+    ]
+  },
+  {
+    "source": "archive/legacy/pipeline/scripts_v17/01_per_layout_generic_mrz_gpu.py",
+    "sha256": "1510dd77dcc620e2eb6a16273737d128b6091e5083b4da069ee12cdb70bc6424",
+    "ported_symbols": [
+      "text",
+      "compact",
+      "clean_name",
+      "alpha_text",
+      "normalize_date_extended"
+    ]
+  },
+  {
+    "source": "archive/legacy/pipeline/identity_ocr_compfest18.py",
+    "sha256": "9e659dafade91daef494e4d0bf7df6366638ab5cc30fcb039dde3153078b2930",
+    "ported_symbols": [
+      "levenshtein_distance",
+      "text_metrics",
+      "score_prediction_rows"
+    ]
+  },
+  {
+    "source": "archive/legacy/pipeline/scripts_v26/01_mykad_name_span_ranker.py",
+    "sha256": "4d3937a3d449b1a6a323707570398c254ed17f8506066050f48cf42a7ae3faba",
+    "ported_symbols": [
+      "BAD_LABELS",
+      "STREET",
+      "ID",
+      "text",
+      "item_box",
+      "document_lines",
+      "features",
+      "build_candidates"
+    ]
+  },
+  {
+    "source": "archive/legacy/pipeline/scripts_v17/01_per_layout_generic_mrz_gpu.py",
+    "sha256": "1510dd77dcc620e2eb6a16273737d128b6091e5083b4da069ee12cdb70bc6424",
+    "ported_symbols": [
+      "lines_from_items",
+      "numbered_value",
+      "next_text_after",
+      "first_date",
+      "person_value_lines",
+      "template_name",
+      "parse_generic_template"
+    ]
+  }
+]

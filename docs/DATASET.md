@@ -1,79 +1,54 @@
-# Dataset dan integrity audit
+# Dataset dan data contract
 
-## Unit analisis
+## Dataset yang disertakan
 
 | Komponen | Jumlah |
 |---|---:|
-| Seluruh raw JPG images | 732 |
-| Labeled rows | 632 |
-| Test rows tanpa ground truth dalam arsip | 100 |
-| Label-derived identity groups pada labeled set | 152 |
-| Repeated label-derived groups | 26 |
-| Captures dalam repeated groups | 506 |
-| Address-present labeled rows setelah normalisasi | 112 |
-| Blank Address labeled rows setelah normalisasi | 520 |
+| Raw identity images | 732 |
+| Labeled images | 632 |
+| Unlabeled competition images | 100 |
+| Label-derived groups pada labeled set | 152 |
+| Repeated groups / captures di dalamnya | 26 / 506 |
+| Address-present labeled records | 112 |
+| Blank Address labeled records | 520 |
 
-Schema competition output adalah `filename,name,birth_date,address`. Prediction artifacts menambahkan ground truth bersufiks `_gt`, prediction fields bersufiks `_pred`, routing, geometry, quality, OCR evidence, dan evaluation columns.
+Source berada di `original_project/dataset/`. Seluruh original files dipertahankan, termasuk spreadsheet. `identity-ocr audit` memeriksa file set dan SHA-256 terhadap original inventory sebelum melaporkan cohort counts.
 
-## Masalah format ground truth
+## Ground-truth CSV
 
-CSV memiliki header empat kolom yang valid. Namun, **131 dari 632 data rows** terbungkus sebagai satu CSV field yang masih memuat record empat kolom di dalamnya. `pd.read_csv()` secara langsung menghasilkan banyak field kosong dan filename yang salah untuk rows tersebut.
+Schema sumber:
 
-Pembacaan defensif menggunakan standard library:
-
-```python
-import csv
-
-with open("ground_truth.csv", newline="", encoding="utf-8") as handle:
-    reader = csv.reader(handle)
-    header = next(reader)
-    rows = []
-    for row in reader:
-        if len(row) == 1:
-            row = next(csv.reader([row[0]]))
-        if len(row) != len(header):
-            raise ValueError("Unexpected CSV row width")
-        rows.append(dict(zip(header, row)))
+```text
+filename,name,birth_date,address
 ```
 
-Setelah unwrapping, 632 rows mempunyai empat field; Name dan DOB terisi pada seluruh rows, sementara Address terisi pada 112 rows. Source asli tidak ditulis ulang.
+Sebanyak 131 data rows terbungkus sebagai satu CSV field yang masih memuat record empat kolom di dalamnya. `identity_ocr.dataset.load_ground_truth()` melakukan satu tambahan CSV parse pada rows tersebut, lalu memeriksa row width dan unique filenames. Source CSV tidak ditulis ulang.
 
-XLSX menyimpan 633 worksheet rows termasuk header. Date cells dapat berupa Excel serial values dengan number formats, sehingga membandingkan raw worksheet XML dengan CSV secara string tidak setara. Ada 113 raw Address cells yang tidak kosong; salah satunya menjadi blank setelah operational normalization. Gunakan normalized frozen benchmark labels untuk mereproduksi released metrics.
+Setelah parsing, seluruh 632 rows memiliki Name dan DOB; 112 rows memiliki nonblank Address. Raw XLSX date cells dapat memakai Excel serial dates/number formats. Untuk reproduksi archived benchmark, normalized labels dalam frozen table menjadi scoring reference; untuk raw-image diagnostic, labels berasal dari repaired CSV parser.
 
-## Document families dan routes
+## Schemas aktif
 
-| Coarse family, labeled set | N |
-|---|---:|
-| `MYKAD` | 100 |
-| `MRZ_DOCUMENT` | 182 |
-| `GENERIC_ID` | 350 |
+| Artifact | Kolom penting |
+|---|---|
+| Scored research predictions | `filename`, `has_ground_truth`, `*_gt`, `*_pred`, per-field/record metrics, retained metadata |
+| OCR line | `text`, `confidence`, `bbox` sebagai empat `(x,y)` points |
+| Image-only output | `filename`, `input_sha256`, `name`, `birth_date`, `address`, `route`, `ocr_items`, `quality`, `needs_review`, `configuration` |
+| Model metadata | `sha256`, training role/count, feature schema, hyperparameters, sklearn version, validation scope |
 
-`GENERIC_ID` adalah routing bucket. Ia mencakup EU driving licences, country-specific IDs, permits, dan unknown layouts. Detailed route diturunkan dari V17 field proposals untuk diagnostics, bukan independent annotation accuracy.
+Image-only inference tidak membaca `*_gt`, `identity_group`, atau frozen prediction tables. Benchmark runner menggabungkan ground truth setelah `predict(image)` selesai.
 
-| Detailed route | Labeled N |
-|---|---:|
-| MyKad | 100 |
-| MRZ / Passport | 182 |
-| EU Driving Licence | 92 |
-| Unknown Route | 147 |
-| Ukraine Passport | 20 |
-| HK Mainland Permit | 16 |
-| Turkey ID | 9 |
-| Czech ID | 20 |
-| Chile ID | 20 |
-| Spain ID | 9 |
-| Portugal Citizen Card | 17 |
+## Families dan routes
 
-## Identity groups dan leakage
+Coarse labeled families terdiri dari 100 MyKad, 182 MRZ documents, dan 350 Generic ID. `Generic ID` merupakan routing bucket yang mencakup beberapa country/layout specialists. Sebanyak 147 labeled records tidak memperoleh stable specialist route pada archived analysis.
 
-V3 `identity_key()` menyusun training label dari normalized Name, DOB, dan Address. Group yang diturunkan dari label bukan verifikasi jumlah orang unik. Shared specimen labels atau label similarity juga dapat memengaruhi grouping.
+Detailed specialists mencakup EU driving licences, Ukraine passport, HK mainland permit, Turkey ID, Czech ID, Chile ID, Spain ID, dan Portugal citizen card. Routing metadata dalam archived evidence merupakan pipeline-assisted diagnostics; bukan independent route-accuracy annotation.
 
-Repeated captures tidak independen. Final notebook mensimulasikan overlap repeated groups pada random image split, dengan sekitar 91,2% groups muncul pada kedua sisi. Angka ini merupakan diagnostic simulation dengan seed dan konfigurasi notebook, bukan hasil validation OCR.
+## Grouping dan leakage
 
-Group-disjoint validation dipakai pada supervised components tertentu. Peer-consensus validation V27/V28 merupakan document-level split di dalam known groups dan memiliki scope berbeda. Lihat [Evaluation](EVALUATION.md).
+Historical identity groups diturunkan dari normalized labels. Groups tersebut tidak membuktikan jumlah orang unik. Banyak captures memiliki label yang sama sehingga random image split berisiko mempertemukan satu group pada train dan validation.
 
-## Kualitas image
+Supervised name-ranker validation memakai group-disjoint split. Peer consensus memakai known groups dan document-level calibration/validation; peer evidence dapat melewati batas split itu. [Evaluation](EVALUATION.md) menjelaskan batas klaim masing-masing protocol.
 
-Audit file lokal memeriksa 732 JPG dengan Pillow: seluruh image lolos integrity check, ditemukan 62 kombinasi width/height, dan tidak ada byte-identical duplicate files. Repeated captures tetap dapat memperlihatkan dokumen atau label yang sama.
+## Penyimpanan
 
-Image-quality EDA menggunakan brightness, contrast, Laplacian blur score, glare ratio, dan illumination variation. Nilai yang dihitung pada resized raw images di EDA tidak harus identik dengan retained preprocessing metadata. Pipeline-assisted quality/route diagnostics tidak boleh diperlakukan sebagai manual ground truth.
+Original images/labels dan notebook examples bersifat public sesuai keputusan publikasi pemilik proyek. Generated run files berada di `artifacts/runs/`; aggregate reports di `artifacts/reports/`. `original_project/` adalah immutable evidence; jangan memodifikasinya untuk menjalankan eksperimen baru.

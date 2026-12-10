@@ -30,6 +30,15 @@ pipeline/cache*/
 .env
 .env.*
 .DS_Store
+.work/
+.pytest_cache/
+.coverage
+htmlcov/
+artifacts/runs/
+models/ocr/
+*.egg-info/
+build/
+dist/
 # Preserve the full original archive contents, including nested archives/bytecode.
 !original_project/
 !original_project/**

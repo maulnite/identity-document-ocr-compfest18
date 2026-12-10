@@ -1,0 +1,15 @@
+{
+  "verification": "passed",
+  "original_files": 896,
+  "original_bytes": 407964518,
+  "labeled_records": 632,
+  "address_present_records": 112,
+  "identity_groups": 152,
+  "repeated_groups": 26,
+  "repeated_captures": 506,
+  "families": {
+    "GENERIC_ID": 350,
+    "MRZ_DOCUMENT": 182,
+    "MYKAD": 100
+  }
+}

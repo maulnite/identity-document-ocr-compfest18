@@ -1,0 +1,15 @@
+{
+  "directory": "original_project/v27-28/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE",
+  "files": {
+    "baseline": "results_v22_final_permit_ukraine_consensus/predictions_released.parquet",
+    "field_proposals": "results_v17_per_layout_generic_mrz/field_proposals.csv",
+    "ocr_raw": "results_v3_stable/ocr_raw.parquet",
+    "ocr_gray": "results_v3_stable/ocr_gray.parquet",
+    "ocr_gray_clahe": "results_v3_stable/ocr_gray_clahe.parquet",
+    "reference_peer": "reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_released.parquet",
+    "reference_peer_metrics": "reference_outputs/results_v27_fuzzy_peer_medoid_names/metrics.json",
+    "reference_final": "results_v28_generic_unknown_peer_consensus/predictions_released.parquet",
+    "reference_final_metrics": "results_v28_generic_unknown_peer_consensus/metrics.json",
+    "official_test": "results/test_predictions.csv"
+  }
+}

@@ -6,190 +6,161 @@
 
 <p align="center">
   Ekstraksi <strong>Name</strong>, <strong>Date of Birth</strong>, dan <strong>Address</strong><br />
-  dari dokumen identitas yang heterogen untuk mendukung workflow KYC.
+  dengan evidence yang dapat ditelusuri dan pipeline yang dapat dijalankan.
 </p>
 
 <p align="center">
-  <a href="docs/PROJECT_OVERVIEW.md"><img src="https://img.shields.io/badge/COMPFEST-18-2563EB?style=flat-square" alt="COMPFEST 18" /></a>
-  <a href="docs/REPRODUCIBILITY.md"><img src="https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10 verified environment" /></a>
-  <a href="docs/EVALUATION.md"><img src="https://img.shields.io/badge/Benchmark-V28-0F766E?style=flat-square" alt="V28 labeled benchmark" /></a>
-  <a href="docs/BACKUP.md"><img src="https://img.shields.io/badge/Archive-Verified-0F766E?style=flat-square" alt="Archive verified through recovery and checksums" /></a>
+  <a href="artifacts/reports/verification.json"><img src="https://img.shields.io/badge/Local_tests-10_passed-15803D?style=flat-square" alt="10 local tests passed" /></a>
+  <a href="docs/REPRODUCIBILITY.md"><img src="https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Tested on Python 3.10" /></a>
+  <a href="docs/MODELS.md"><img src="https://img.shields.io/badge/Models-Saved-0F766E?style=flat-square" alt="Saved model artifacts" /></a>
+  <a href="experiments/README.md"><img src="https://img.shields.io/badge/COMPFEST-18-2563EB?style=flat-square" alt="COMPFEST 18" /></a>
 </p>
 
 <p align="center">
-  <a href="#hasil-benchmark">Hasil</a> ·
-  <a href="#cara-kerjanya">Pipeline</a> ·
+  <a href="#mulai-dari-sini">Mulai</a> ·
+  <a href="#hasil-dan-scope">Hasil</a> ·
+  <a href="#cara-menjalankan">Jalankan</a> ·
   <a href="#notebook">Notebook</a> ·
   <a href="#dokumentasi">Dokumentasi</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#arsip-lengkap">Arsip &amp; backup</a>
+  <a href="docs/FAQ.md">FAQ</a>
 </p>
 
 ---
 
-Final Project **Data Science Academy COMPFEST 18** oleh tim **Ketolak Pacil**. Proyek ini menggabungkan quality-aware preprocessing, hybrid OCR, evidence-driven routing, dan specialist field extraction. Repository memuat perjalanan eksperimen **V3–V28**, notebook dengan output, serta arsip proyek lengkap yang telah diuji pemulihannya dari GitHub.
+Final Project **Data Science Academy COMPFEST 18**, tim **Ketolak Pacil**. Dokumen identitas mempunyai layout dan kualitas capture yang beragam; mengenali tulisan belum cukup untuk memilih field yang benar. Proyek ini mengeksplorasi preprocessing, OCR, specialist parsing, name-span ranking, dan repeated-capture evidence untuk membantu structured data entry dalam workflow KYC.
 
-## Hasil benchmark
+Repository ini menyajikan implementasi yang dibangun ulang dari source research: package, CLI, trained model artifacts, tests, dan experiment journal. **Urutan 26 eksperimen mengikuti arsip asli**, dengan nama yang menjelaskan tujuan masing-masing.
+
+## Mulai dari sini
+
+| Ingin melakukan apa? | Entry point |
+|---|---|
+| Memahami masalah, solusi, dan kontribusi | [Project brief](docs/PROJECT.md) · [Overview notebook](notebooks/01_project_overview.ipynb) |
+| Mengekstrak satu gambar | `identity-ocr infer` · [Image inference notebook](notebooks/03_image_inference.ipynb) |
+| Mereproduksi hasil riset dan melatih field ranker | `identity-ocr reproduce` · [Reproducibility guide](docs/REPRODUCIBILITY.md) |
+| Mengikuti keputusan eksperimen secara berurutan | [Experiment journal](experiments/README.md) · [Journal notebook](notebooks/02_experiment_journal.ipynb) |
+| Memeriksa model yang benar-benar tersimpan | [Model artifacts](models/) · [Model cards](docs/MODELS.md) |
+
+## Hasil dan scope
 
 <table>
   <tr>
-    <td align="center" width="300">
-      <sub>MACRO FIELD EXACT MATCH</sub>
-      <h2>66,77%</h2>
-      <sub>V28 · Name, DOB, Address</sub>
-    </td>
-    <td align="center" width="300">
-      <sub>NORMALIZED EDIT SIMILARITY</sub>
-      <h2>81,28%</h2>
-      <sub>V28 · character fidelity</sub>
-    </td>
-    <td align="center" width="300">
-      <sub>FULL RECORD EXACT MATCH</sub>
-      <h2>37,66%</h2>
-      <sub>V28 · ketiga field benar sekaligus</sub>
-    </td>
+    <td align="center" width="300"><sub>RESEARCH MACRO FIELD EM</sub><h2>66,77%</h2><sub>632 labeled images · reproduced</sub></td>
+    <td align="center" width="300"><sub>FINAL REFINEMENT CHAIN</sub><h2>5 stages</h2><sub>exact reference parity</sub></td>
+    <td align="center" width="300"><sub>RAW-IMAGE DIAGNOSTIC</sub><h2>24 images</h2><sub>image-only prediction path tested</sub></td>
   </tr>
 </table>
 
-> **Konteks evaluasi:** hasil ini adalah downstream benchmark pada **632 labeled images**, menggunakan known label-derived identity groups untuk peer analysis. Generalisasi pada identitas baru belum diukur. Reproduksi memakai frozen OCR artifacts; full raw-image OCR membutuhkan assets tambahan yang tidak ada dalam arsip sumber.
+> **Cara membaca hasil:** skor research berasal dari frozen hybrid OCR evidence dan known label-derived peer groups. Image-only backend memakai PP-OCRv6 detector/recognizer dan diuji pada cohort berbeda. Hasil di bawah tidak menjadi independent unseen-identity benchmark dan tidak dapat dibandingkan sebagai improvement/regression langsung.
 
-![Perbandingan metrik V27 dan V28 pada 632 labeled images](docs/assets/benchmark.png)
+| Workflow | Data dan protocol | Macro Field EM | Full Record EM |
+|---|---|---:|---:|
+| **Research reproduction** | 632 labeled records; frozen OCR/proposals, known groups, final ranker refit | **66,77%** | 37,66% |
+| **Raw-image diagnostic** | 24 deterministic samples; whole-image inference, PP-OCRv6, optional learned ranker | 59,72% | 16,67% |
 
-<details>
-<summary><strong>Lihat perbandingan lengkap V27 → V28</strong></summary>
+**Address caveat:** research all-row Address EM adalah 83,70%, tetapi hanya **25,00% pada 112 address-present rows**. Raw diagnostic memiliki lima address-present samples dengan 0% EM. Unknown layouts dan address reconstruction masih menjadi bottleneck.
 
-| Metrik | V27 | V28 |
-|---|---:|---:|
-| Name Exact Match | 46,20% | 46,20% |
-| DOB Exact Match | 69,62% | **70,41%** |
-| Address Exact Match, seluruh labeled rows | 83,70% | 83,70% |
-| Macro Field Exact Match | 66,51% | **66,77%** |
-| Full Record Exact Match | 37,66% | 37,66% |
-| Normalized Edit Similarity | 79,70% | **81,28%** |
-| Record CER ↓ | 1,3581 | **1,3495** |
+[Evaluation, validation scopes, dan formula →](docs/EVALUATION.md) · [Verified research report →](artifacts/reports/reproduction.json) · [Raw diagnostic report →](artifacts/reports/raw_image_diagnostic.json)
 
-**Address caveat:** all-row EM mencakup **520 blank labels**. Pada **112 address-present rows**, Address EM adalah **25,00%**. CER dapat lebih besar dari 1 karena insertion errors dan pembagian terhadap panjang ground truth.
+![Lima tahap research refinement berdasarkan nama tujuan](docs/assets/research_progress.png)
 
-[Formula, validation scopes, dan batas interpretasi →](docs/EVALUATION.md) · [Aggregate results →](results/aggregate/)
+## Cara menjalankan
 
-</details>
-
-## Cara kerjanya
-
-```mermaid
-flowchart LR
-    A[Identity image] --> B[Quality assessment]
-    B --> C[Raw / Gray / Gray + CLAHE]
-    C --> D[PP-OCRv6 Medium]
-    D --> E[SVTRv2 Server]
-    E --> F[Evidence-driven routing]
-    F --> G[Specialist extraction]
-    G --> H[Name / DOB / Address]
-
-    style A fill:#14243B,color:#FFFFFF,stroke:#14243B
-    style H fill:#0F766E,color:#FFFFFF,stroke:#0F766E
-```
-
-| Quality-aware input | Hybrid OCR | Specialist extraction |
-|---|---|---|
-| Memilih representasi input berdasarkan kondisi capture. | PP-OCRv6 mendeteksi teks; SVTRv2 mengenali text crops. | OCR text, confidence, geometry, dan layout cues menentukan route serta field logic. |
-
-Dataset mencakup **732 images**: **632 labeled** dan **100 test images**. Pada labeled set terdapat **152 label-derived groups**, dengan 506 images dalam 26 repeated groups. Coarse routing membedakan MyKad, MRZ documents, dan Generic ID sebelum secondary country/layout routing.
-
-**Remaining bottleneck:** 147 labeled images tetap berada pada Unknown Route, dengan Name EM **0%**. Pengembangan berikutnya diprioritaskan pada routing/layout coverage dan recognition untuk kasus tersebut.
-
-Repeated-capture linking dan peer consensus memiliki evaluation scope terpisah. V3 mengeksplorasi Siamese linker; peer analysis V18–V28 menggunakan known label-derived groups. [Baca architecture →](docs/ARCHITECTURE.md)
-
-## Notebook
-
-| Notebook | Isi | Status output |
-|---|---|---|
-| **[01 · Final project](notebooks/01_final_project.ipynb)** | Business problem → EDA → pipeline → evaluation → rekomendasi | **58 code cells dijalankan ulang dan lolos** |
-| **[02 · Pipeline-driven EDA](notebooks/02_pipeline_driven_eda.ipynb)** | Image quality, document routes, repeated captures, dan design evidence | Retained outputs dari notebook asal |
-| **[03 · OCR identity ablation](notebooks/03_ocr_identity_ablation.ipynb)** | Hybrid OCR vs PP-OCRv6 end-to-end pada identity-pair diagnostics | Retained analytical outputs dari notebook asal |
-
-EDA dan GPU ablation belum dijalankan ulang setelah penyesuaian source. Original notebooks, termasuk embedded evidence dan seluruh original outputs, tersimpan utuh di [`original_project/`](original_project/). [Panduan dan provenance notebook →](docs/NOTEBOOKS.md)
-
-## Dokumentasi
-
-| Mulai dari sini | Lanjutkan ke |
-|---|---|
-| [Project overview](docs/PROJECT_OVERVIEW.md) — masalah dan tujuan bisnis | [Dataset audit](docs/DATASET.md) — schema, quality, dan grouping |
-| [Architecture](docs/ARCHITECTURE.md) — preprocessing hingga structured fields | [Experiments](docs/EXPERIMENTS.md) — perjalanan V3–V28 dan ablation |
-| [Evaluation](docs/EVALUATION.md) — formula, hasil, dan validation limitations | [Verification](docs/VERIFICATION.md) — pemeriksaan yang benar-benar dijalankan |
-| [Reproducibility](docs/REPRODUCIBILITY.md) — environment dan langkah re-run | [Notebook guide](docs/NOTEBOOKS.md) — urutan baca serta perubahan source |
-| [Archive guide](docs/ARCHIVE_GUIDE.md) — seluruh isi arsip sumber | [Backup & recovery](docs/BACKUP.md) — download, checksum, dan pemulihan |
-
-## Quick start
-
-Reproduksi downstream **V27/V28** menggunakan Python **3.10** dan frozen inputs yang sudah disertakan dalam repository.
+### 1. Install dalam environment terpisah
 
 ```bash
 git clone https://github.com/maulnite/identity-document-ocr-compfest18.git
 cd identity-document-ocr-compfest18
-
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r pipeline/requirements.txt
-
-python tools/prepare_private_artifacts.py
-python pipeline/run_v27.py
-python pipeline/run_v28.py
-python tools/verify_artifacts.py
+python -m pip install -e '.[ocr,notebooks,dev]'
 ```
 
-Hasil yang diharapkan pada verification: **`"verification": "passed"`**. Helper memakai `original_project/` untuk menyiapkan working copies; tidak memerlukan folder sumber di server lama.
-
-<details>
-<summary><strong>Jalankan notebook final</strong></summary>
-
-Setelah environment dan frozen inputs siap:
+### 2. Ekstrak satu gambar
 
 ```bash
-python -m pip install -r requirements-notebooks.txt
-python tools/run_final_notebook.py
+identity-ocr infer original_project/dataset/images/image_001.jpg \
+  --ranker models/name_ranker.joblib \
+  --config configs/inference.json \
+  --output artifacts/runs/demo/prediction.json
 ```
 
-Execution copy disimpan di `data/private/final_project_executed.ipynb`. Folder tersebut adalah working area yang dapat dibangun ulang dari original inputs dalam repository.
+First run menyiapkan sekitar 133 MiB pretrained OCR weights dengan SHA-256 verification. Learned name ranker sudah tersedia di repository. Untuk offline setup, gunakan [model release](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/portfolio-models).
 
-</details>
+Output mencakup tiga fields, route, OCR text/confidence/bboxes, quality diagnostics, input hash, configuration, dan review reasons. **Prediction path tidak membaca ground truth atau frozen predictions.** Field confidence belum dikalibrasi, sehingga hasil ditandai untuk review.
 
-## Arsip lengkap
+### 3. Reproduksi riset dan periksa implementasi
 
-**896 original files** telah dipertahankan byte-identical, termasuk dataset, PDF, notebook, frozen outputs, serta nested ZIPs. Master ZIP asli dan snapshot hasil reproduksi tersedia melalui **[Release `archive-v1`](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/archive-v1)**.
+```bash
+identity-ocr audit
+identity-ocr reproduce --output artifacts/runs/reproduction
+python -m pytest -q
+```
 
-| Akses materi | Verifikasi |
+Output directory harus belum ada. Runner mengekspor final/holdout rankers, predictions, metrics, validation, serta manifest semua inputs. Integration test membandingkan seluruh **732 × 100-column final DataFrame** dengan retained research release.
+
+[Semua commands, dependencies, dan troubleshooting →](docs/REPRODUCIBILITY.md)
+
+## Dua jalur pipeline
+
+```mermaid
+flowchart LR
+    A[Raw image] --> B[PP-OCRv6 detection and recognition]
+    B --> C[Specialist parsing and name ranking]
+    C --> D[Fields and OCR evidence]
+    E[Frozen research evidence] --> F[Five named refinement stages]
+    F --> G[Reference parity and evaluation]
+    F --> H[Saved holdout and final rankers]
+```
+
+- **Image-only extraction:** resize/preprocessing → OCR → layout/MRZ parsing → optional name ranker. Runtime CPU; tidak memerlukan known peer groups.
+- **Research reproduction:** Latin-name selection → address formatting → name-span ranking → route peer refinement → unknown-layout consensus. Historical algorithms direkonstruksi tanpa import chain ke scripts lama.
+
+Original SVTRv2 dan Siamese checkpoints tidak tersedia dalam ZIP sumber. Raw backend yang berjalan memakai pretrained PP-OCRv6 recognizer; ia tidak diklaim identik dengan archived hybrid model. [Architecture →](docs/PIPELINE.md) · [Model cards →](docs/MODELS.md)
+
+## Notebook
+
+| Notebook dengan executed outputs | Yang ditunjukkan |
 |---|---|
-| [Telusuri seluruh original project](original_project/) | [File inventory & SHA-256](docs/archive_inventory.csv) |
-| [Unduh master ZIP dan reproduction snapshot](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/archive-v1) | [Release checksums](docs/release_checksums.sha256) |
-| [Panduan backup dan pemulihan](docs/BACKUP.md) | [Fresh-clone recovery report](docs/backup_verification.json) |
+| **[01 · Project overview](notebooks/01_project_overview.ipynb)** | Business problem, dataset, dua workflows, hasil dan model artifacts |
+| **[02 · Experiment journal](notebooks/02_experiment_journal.ipynb)** | Chronology, stage metrics, group boundary, saved-model inference |
+| **[03 · Image inference](notebooks/03_image_inference.ipynb)** | OCR dari gambar, fields, bounding boxes, confidence, dan review output |
 
-Pemulihan telah diuji dari clone baru GitHub: original hashes cocok, V27/V28 dapat direproduksi, dan notebook final berhasil dijalankan. Kedua ZIP Release juga telah diunduh ulang dan diverifikasi. [Publication notes →](docs/PUBLICATION.md)
+Jalankan ulang dengan `python scripts/run_notebooks.py`. Original submissions dan output lama tetap tersedia pada `original_project/` serta `archive/legacy/notebooks/`.
+
+## Dokumentasi
+
+| Panduan | Isi |
+|---|---|
+| [Project](docs/PROJECT.md) · [Dataset](docs/DATASET.md) | Masalah, tujuan, schema, CSV repair, grouping |
+| [Pipeline](docs/PIPELINE.md) · [Experiment journal](experiments/README.md) | Komponen implementasi dan urutan 26 eksperimen |
+| [Evaluation](docs/EVALUATION.md) · [Models](docs/MODELS.md) | Metrics, leakage boundaries, validation, trained/pretrained artifacts |
+| [Reproducibility](docs/REPRODUCIBILITY.md) · [FAQ](docs/FAQ.md) | Commands dan jawaban atas batas/kemampuan proyek |
+| [Rebuild notes](docs/REBUILD.md) · [Provenance](docs/PROVENANCE.md) | Perubahan konkret, sumber algoritme, hashes, dan backup |
 
 <details>
 <summary><strong>Struktur repository</strong></summary>
 
 ```text
-identity-document-ocr-compfest18/
-├── docs/                 Dokumentasi, visual, inventory, dan verification reports
-├── notebooks/            Executed final notebook dan retained EDA/ablation outputs
-├── original_project/     Seluruh 896 original files
-├── pipeline/             Source V3–V28 dan portable downstream core
-├── results/aggregate/    Metric serta validation summaries
-├── tools/                Artifact preparation dan verification
-└── data/private/         Working copies hasil preparation/run; diabaikan Git
+├── src/identity_ocr/     Package dan CLI aktif
+├── configs/             Validated inference configuration
+├── experiments/         Chronological research journal dan status evidence
+├── models/              Trained checkpoints, model cards, dan weight manifests
+├── notebooks/           Tiga curated notebooks dengan executed outputs
+├── tests/               Unit dan frozen-evidence integration checks
+├── scripts/             Notebook execution dan report publishing
+├── artifacts/reports/   Aggregate run reports dan verification
+├── docs/                Panduan portofolio
+├── archive/             Legacy implementation dan provenance mapping
+└── original_project/    896 immutable source/data/artifact files
 ```
-
-Historical source dipertahankan untuk penelusuran. Sebagian scripts membutuhkan full development core atau assets yang tidak tersedia dalam bundle portable. [Scope reproduksi →](docs/REPRODUCIBILITY.md)
 
 </details>
 
----
+## Source, artifacts, dan credits
 
-<p align="center">
-  <strong>Tim Ketolak Pacil</strong><br />
-  Orie Abyan Maulana · Aditya Akbar · Khansa Firyal Adiila<br />
-  <sub>Data Science Academy · COMPFEST 18</sub>
-</p>
+**Original research:** Orie Abyan Maulana · Aditya Akbar · Khansa Firyal Adiila — **Tim Ketolak Pacil**.
 
-Nama anggota mengikuti presentasi final. Arsip sumber belum memuat explicit project license; repository tidak menambahkan lisensi baru atas nama tim. Dataset, slide, dan third-party assets tetap mengikuti hak penggunaan masing-masing pemilik.
+[Original project](original_project/) · [Original archive release](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/archive-v1) · [Rebuilt models](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/portfolio-models) · [Source mapping](archive/provenance/experiment_sources.csv)
+
+Original materials dipertahankan sesuai keputusan publikasi pemilik proyek. Source tim dan dataset belum memiliki explicit project license dalam arsip; tidak ditambahkan lisensi baru atas nama pemiliknya. Pretrained assets mengikuti upstream terms. Proyek ini merupakan research/portfolio extraction system; production KYC readiness belum dibuktikan.
