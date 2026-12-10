@@ -34,3 +34,9 @@ Raw identity examples, labels, per-person predictions, dan executed original not
 ## Batas backup
 
 Backup lengkap mencakup isi ZIP yang diberikan dan artifacts rebuild yang dipublikasikan. Model/core yang tidak pernah masuk source ZIP tidak otomatis menjadi tersedia. Model cards menyebut dengan jelas original checkpoints yang belum pulih serta pretrained/learned artifacts yang benar-benar disimpan sekarang.
+
+## Verifikasi pemulihan dari GitHub
+
+Checkout baru dari remote lolos 10 tests dan audit seluruh 896 original files, dengan dependencies pada isolated environment yang sudah tersedia. Kedua ZIP Release diunduh ulang; SHA-256, CRC dan checksum setiap member diperiksa. Final/holdout rankers dimuat dari hasil ekstraksi, lalu raw-image inference berhasil dengan network connections diblokir. Ini memverifikasi pemulihan model tanpa cache awal.
+
+Lihat [remote verification report](../artifacts/reports/remote_verification.json) dan [recovery logs](https://github.com/maulnite/identity-document-ocr-compfest18/releases/download/portfolio-models/recovery_verification.zip). Pengujian ini dijalankan lokal terhadap remote checkout; GitHub Actions tetap berupa template.

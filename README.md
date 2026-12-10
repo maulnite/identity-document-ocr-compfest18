@@ -85,7 +85,7 @@ identity-ocr infer original_project/dataset/images/image_001.jpg \
   --output artifacts/runs/demo/prediction.json
 ```
 
-First run menyiapkan sekitar 133 MiB pretrained OCR weights dengan SHA-256 verification. Learned name ranker sudah tersedia di repository. Untuk offline setup, gunakan [model release](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/portfolio-models).
+First run menyiapkan sekitar 133 MiB pretrained OCR weights dengan SHA-256 verification. Learned name ranker sudah tersedia di repository. Untuk offline setup, gunakan [model release](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/portfolio-models). Download ulang Release dan inference tanpa koneksi jaringan sudah [diverifikasi](artifacts/reports/remote_verification.json).
 
 Output mencakup tiga fields, route, OCR text/confidence/bboxes, quality diagnostics, input hash, configuration, dan review reasons. **Prediction path tidak membaca ground truth atau frozen predictions.** Field confidence belum dikalibrasi, sehingga hasil ditandai untuk review.
 

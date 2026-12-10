@@ -1,0 +1,58 @@
+{
+  "verification": "passed",
+  "assets": [
+    {
+      "filename": "portfolio_models.zip",
+      "sha256": "92b1a2b0659a39734caed56a206a0d0e845f9c1633426b42eff05cf63e3644d4",
+      "bytes": 114565009,
+      "verified_members": 8,
+      "verification": "passed"
+    },
+    {
+      "filename": "reproduced_outputs.zip",
+      "sha256": "4bddc8244d885c4da2a31562bfd54260f1360efd86cf3ebc74bd38e6ab73ceea",
+      "bytes": 13590602,
+      "verified_members": 48,
+      "verification": "passed"
+    }
+  ],
+  "offline_recovery": {
+    "network_connections_blocked": true,
+    "weights_from": "GitHub Release download extracted into a new directory",
+    "rankers_reloaded": [
+      "final",
+      "holdout"
+    ],
+    "image": "image_001.jpg",
+    "source": "fresh remote checkout",
+    "route": "MYKAD",
+    "nonempty_fields": [
+      "name",
+      "birth_date",
+      "address"
+    ],
+    "ocr_lines": 12,
+    "runtime": "ONNX Runtime CPU"
+  },
+  "verified_at_utc": "2026-12-10T07:03:20.736322+00:00",
+  "repository": "https://github.com/maulnite/identity-document-ocr-compfest18",
+  "release": "https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/portfolio-models",
+  "checkout_commit": "9e5c6ad102ef44c6ead9b502650be821588c6f8a",
+  "fresh_checkout_tests": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "environment": "Previously isolated Python 3.10 environment reused; source and data loaded from fresh GitHub checkout."
+  },
+  "original_archive_audit": {
+    "verification": "passed",
+    "original_files": 896,
+    "original_bytes": 407964518,
+    "labeled_records": 632,
+    "address_present_records": 112
+  },
+  "github_actions": {
+    "status": "template_only",
+    "reason": "Publishing OAuth access lacks workflow scope; no remote CI run is claimed."
+  }
+}
