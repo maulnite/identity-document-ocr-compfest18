@@ -94,7 +94,7 @@ const STAGES = [
   const path = STAGES.map((s, i) => `${i ? "L" : "M"}${x(i)},${y(s.m)}`).join(" ");
   let dots = "", hits = "";
   STAGES.forEach((s, i) => {
-    dots += `<circle cx="${x(i)}" cy="${y(s.m)}" r="5" fill="#38bdf8" stroke="#070b16" stroke-width="2"/>`;
+    dots += `<circle cx="${x(i)}" cy="${y(s.m)}" r="5" fill="#0f2e2a" stroke="#f8f9f4" stroke-width="2"/>`;
     hits += `<rect class="hit" data-i="${i}" x="${x(i) - 40}" y="${T}" width="80" height="${H - T - B}"/>`;
   });
   const lab = `<text class="vl" x="${x(0)}" y="${y(STAGES[0].m) + 20}" text-anchor="middle">63.7%</text>
@@ -102,7 +102,7 @@ const STAGES = [
   const el = document.getElementById("stageChart");
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Macro Field EM rises from 63.7% to 66.8% over five stages">
     <g class="grid">${g}</g><g class="axis">${ax}</g>
-    <path d="${path}" fill="none" stroke="#38bdf8" stroke-width="2"/>${dots}${lab}${hits}</svg>`;
+    <path d="${path}" fill="none" stroke="#0f2e2a" stroke-width="2"/>${dots}${lab}${hits}</svg>`;
   el.querySelectorAll(".hit").forEach(r => {
     const s = STAGES[+r.dataset.i];
     r.addEventListener("mousemove", e => showTip(e, `<b style="color:#fff">${+r.dataset.i + 1}. ${s.s}</b><br>Macro Field EM ${s.m.toFixed(2)}%<br>Name ${s.n.toFixed(2)}% · DOB ${s.d.toFixed(2)}%<br>Edit similarity ${s.sim.toFixed(2)}%`));
@@ -217,8 +217,8 @@ async function readDocument(blob, prep) {
       ctx.beginPath();
       l.bbox.forEach(([x, y], i) => i ? ctx.lineTo(x * k, y * k) : ctx.moveTo(x * k, y * k));
       ctx.closePath();
-      ctx.fillStyle = "rgba(56,189,248,0.16)"; ctx.fill();
-      ctx.strokeStyle = "#38bdf8"; ctx.stroke();
+      ctx.fillStyle = "rgba(155,220,170,0.28)"; ctx.fill();
+      ctx.strokeStyle = "#0f2e2a"; ctx.stroke();
     });
   }
   function clearResult() {

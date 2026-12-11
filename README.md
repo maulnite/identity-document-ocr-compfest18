@@ -1,6 +1,8 @@
-<p align="center"><img src="docs/assets/readme-hero.svg" alt="Identity Document OCR" width="100%" /></p>
+<p align="center"><img src="docs/assets/readme-hero.svg" alt="Fieldwise, identity document OCR" width="100%" /></p>
 
-# Identity Document OCR
+# Fieldwise · Identity Document OCR
+
+**[Website and live demo](https://maulnite.github.io/identity-document-ocr-compfest18/)**
 
 Ekstraksi **Name**, **Date of Birth**, dan **Address** dari dokumen identitas. Final Project Data Science Academy COMPFEST 18, tim **Ketolak Pacil**.
 

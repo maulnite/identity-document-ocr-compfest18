@@ -44,9 +44,9 @@ def read(image: Image.Image | None, preprocess: str = "raw") -> dict:
         raise gr.Error(str(error.detail))
 
 
-with gr.Blocks(title="Identity Document OCR · API", delete_cache=(300, 300)) as demo:
+with gr.Blocks(title="Fieldwise · API", delete_cache=(300, 300)) as demo:
     gr.Markdown(
-        "# Identity Document OCR · backend\n"
+        "# Fieldwise · OCR backend\n"
         f"This Space runs the OCR for the project page: **[{SITE}]({SITE})**. "
         f"Code: [GitHub]({REPO.removesuffix('.git')}). Please do not upload real identity documents."
     )

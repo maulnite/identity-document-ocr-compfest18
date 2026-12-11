@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Identity Document OCR · Ketolak Pacil · COMPFEST 18</title>
-<meta name="description" content="Reading name, date of birth and address from photos of identity documents. Data Science Academy COMPFEST 18 final project.">
-<link rel="stylesheet" href="styles.css?v=6">
+<title>Fieldwise · Identity document OCR · COMPFEST 18</title>
+<meta name="description" content="Fieldwise reads name, date of birth and address from photos of identity documents. Data Science Academy COMPFEST 18 final project.">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="#top"><span class="mark">ID</span> Identity Document OCR</a>
+  <a class="brand" href="#top"><span class="mark">FW</span> Fieldwise</a>
   <nav>
     <a href="#how">How it works</a>
     <a href="#results">Results</a>
@@ -26,9 +26,9 @@
 <!-- 1 · HERO -->
 <section class="hero wrap">
   <div class="hero-text">
-    <p class="eyebrow">Data Science Academy · COMPFEST 18 · Team Ketolak Pacil</p>
-    <h1>ID photo in.<br><span class="soft">Name, birth date and address out.</span></h1>
-    <p class="lead">Banks and apps that verify identity (<b>KYC</b>) still have people retype details from ID photos. This project reads <b>passports, ID cards and driving licences from many countries</b> and returns the three fields as structured data, together with the evidence a reviewer needs to check them.</p>
+    <p class="eyebrow">Fieldwise · Identity document OCR · COMPFEST 18</p>
+    <h1>Reads identity documents <span class="soft">the way a careful clerk would.</span></h1>
+    <p class="lead">Banks and apps that verify identity (<b>KYC</b>) still have people retype details from ID photos. Fieldwise reads <b>passports, ID cards and driving licences from many countries</b> and returns the three fields as structured data, together with the evidence a reviewer needs to check them.</p>
     <div class="cta">
       <a class="btn btn-dark" href="#demo">Try the live demo</a>
       <a class="btn btn-line" href="https://github.com/maulnite/identity-document-ocr-compfest18">View the code</a>
@@ -47,6 +47,8 @@
     <figcaption>Synthetic specimen, every personal value redacted. No real identity photo is published anywhere on this site.</figcaption>
   </figure>
 </section>
+
+<div class="mrz-band wrap" aria-hidden="true"><p class="mrz">P&lt;UTOFIELDWISE&lt;&lt;IDENTITY&lt;DOCUMENT&lt;OCR&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p><p class="mrz">KTLKPCL&lt;&lt;&lt;COMPFEST&lt;18&lt;&lt;DATA&lt;SCIENCE&lt;ACADEMY&lt;</p></div>
 
 <section class="stats wrap" aria-label="Key numbers">
   <div class="stat"><span class="v">732</span><span class="l">identity photos in the dataset (632 labeled)</span></div>
@@ -258,11 +260,14 @@
 </main>
 
 <footer class="foot wrap">
-  <span>Identity Document OCR · Ketolak Pacil · COMPFEST 18</span>
-  <span><a href="https://github.com/maulnite/identity-document-ocr-compfest18">GitHub</a> · <a href="#demo">Demo</a></span>
+  <p class="mrz" aria-hidden="true">P&lt;UTOFIELDWISE&lt;&lt;IDENTITY&lt;DOCUMENT&lt;OCR&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+  <div class="row">
+    <span>Fieldwise · built by Team Ketolak Pacil for Data Science Academy, COMPFEST 18</span>
+    <span><a href="https://github.com/maulnite/identity-document-ocr-compfest18">GitHub</a> · <a href="#demo">Demo</a></span>
+  </div>
 </footer>
 
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

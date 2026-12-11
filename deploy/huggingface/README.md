@@ -1,5 +1,5 @@
 ---
-title: Identity Document OCR
+title: Fieldwise
 emoji: 🪪
 colorFrom: gray
 colorTo: gray
@@ -11,9 +11,9 @@ pinned: false
 short_description: Read name, birth date and address from ID documents
 ---
 
-# Identity Document OCR · backend
+# Fieldwise · OCR backend
 
-OCR backend for the project page at https://maulnite.github.io/identity-document-ocr-compfest18/
+OCR backend for the Fieldwise project page at https://maulnite.github.io/identity-document-ocr-compfest18/
 (Data Science Academy COMPFEST 18, team Ketolak Pacil). Code: https://github.com/maulnite/identity-document-ocr-compfest18
 
 `app.py` clones the GitHub repository on start, downloads the SHA-256-pinned PP-OCRv6 weights and exposes
