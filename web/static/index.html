@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldwise · Identity document OCR · COMPFEST 18</title>
 <meta name="description" content="Fieldwise reads name, date of birth and address from photos of identity documents. Data Science Academy COMPFEST 18 final project.">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
   </figure>
 </section>
 
-<div class="mrz-band wrap" aria-hidden="true"><p class="mrz">P&lt;UTOFIELDWISE&lt;&lt;IDENTITY&lt;DOCUMENT&lt;OCR&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p><p class="mrz">KTLKPCL&lt;&lt;&lt;COMPFEST&lt;18&lt;&lt;DATA&lt;SCIENCE&lt;ACADEMY&lt;</p></div>
+<div class="mrz-band wrap" aria-hidden="true"><p class="mrz">P&lt;UTOFIELDWISE&lt;&lt;IDENTITY&lt;DOCUMENT&lt;OCR&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p><p class="mrz">FIELDWISE&lt;&lt;&lt;COMPFEST&lt;18&lt;&lt;DATA&lt;SCIENCE&lt;ACADEM</p></div>
 
 <section class="stats wrap" aria-label="Key numbers">
   <div class="stat"><span class="v">732</span><span class="l">identity photos in the dataset (632 labeled)</span></div>
@@ -101,55 +101,17 @@
 <section id="architecture" class="wrap block">
   <div class="sec-head">
     <p class="label">03 · Architecture</p>
-    <h2>The whole system on one page</h2>
-    <p class="sub">Three parts: <b>A</b> the request path behind the live demo, <b>B</b> the image-only pipeline that runs on every photo, and <b>C</b> the offline research that trained the name ranker and produced the reported scores.</p>
+    <h2>The model pipeline, from photo to fields</h2>
+    <p class="sub">Everything that runs on one photo, in order. <b>Filled boxes are learned models</b>; outlined boxes are rules and parsers that turn raw text into the three fields.</p>
   </div>
-  <div class="arch">
-
-    <div class="lane">
-      <div class="lane-head"><span class="lane-tag">A</span><div><h3>Serving</h3><p>What happens when you press <b>Read document</b></p></div></div>
-      <ol class="flow">
-        <li class="node"><span class="k">Browser</span><b>Project page</b><small>GitHub Pages · static HTML, CSS and JS</small></li>
-        <li class="node"><span class="k">HTTPS · REST</span><b>Hugging Face Space</b><small>Gradio 5 · upload → call <code>/read</code> → result stream</small></li>
-        <li class="node"><span class="k">Python</span><b>run_ocr()</b><small>≤ 8 MB · EXIF rotation · one job at a time · temp files deleted</small></li>
-        <li class="node node-ink"><span class="k">Part B</span><b>RawImagePipeline</b><small>Photo in, fields and evidence out</small></li>
-      </ol>
-      <p class="back">← JSON goes back to the page: fields, review reasons and every text box, drawn on the canvas. Nothing is stored.</p>
-    </div>
-
-    <div class="lane">
-      <div class="lane-head"><span class="lane-tag">B</span><div><h3>Image-only pipeline</h3><p>Runs on every photo, never sees labels</p></div></div>
-      <ol class="flow">
-        <li class="node"><span class="k">1 · Prepare</span><b>Clean the photo</b><small>Resize to ≤ 1600 px · raw, auto, gray or CLAHE · brightness and contrast stats</small></li>
-        <li class="node"><span class="k">2 · Detect</span><b>PP-OCRv6 detector</b><small>Finds every text box on the image</small></li>
-        <li class="node"><span class="k">3 · Recognise</span><b>PP-OCRv6 recogniser</b><small>Reads each box: text + confidence</small></li>
-        <li class="node node-ink"><span class="k">4 · Route</span><b>Which document is it?</b><small>First matching rule wins ↓</small></li>
-      </ol>
-      <p class="engine">RapidOCR · ONNX Runtime on CPU, 2 threads · weights downloaded from the official store and checked with SHA-256</p>
-      <div class="routes">
-        <div class="route"><span class="if">If an MRZ is found</span><b>MRZ parser</b><small>TD3 passport or TD1 ID card · name from the MRZ name block · <b>birth date check digit verified</b></small></div>
-        <div class="route"><span class="if">If MyKad + ID number</span><b>MyKad parser</b><small>Name-span candidates → <b>RandomForest ranker</b>, 15 features <span class="xref">trained in C</span> · birth date from the ID number · conservative address</small></div>
-        <div class="route"><span class="if">If layout keywords match</span><b>8 layout specialists</b><small>EU driving licence, Portugal, Spain, Czech, Chile, Turkey, Ukraine, HK permit · name and birth date</small></div>
-        <div class="route weak"><span class="if">Otherwise</span><b>Unknown layout</b><small>Partial fields at best · always flagged for a person to check</small></div>
-      </div>
-      <div class="out"><span class="out-k">5 · Output</span><span class="pill">name</span><span class="pill">birth_date</span><span class="pill">address</span><span class="pill">route</span><span class="pill">review reasons</span><span class="pill">text boxes</span><span class="pill stamp">needs_review: always true</span></div>
-    </div>
-
-    <div class="lane offline">
-      <div class="lane-head"><span class="lane-tag">C</span><div><h3>Offline research</h3><p>Run once on the private dataset; not part of the live demo</p></div></div>
-      <ol class="flow">
-        <li class="node"><span class="k">Data · private</span><b>732 ID photos</b><small>632 labeled · never published</small></li>
-        <li class="node"><span class="k">Hybrid OCR</span><b>Raw, gray and CLAHE reads</b><small>Kept frozen so every later stage is comparable</small></li>
-        <li class="node"><span class="k">5 stages</span><b>Refinement</b><small>Latin names → address format → name ranking → route peers → unknown-layout consensus. Each kept only if a held-out check passed</small></li>
-        <li class="node node-ink"><span class="k">Result</span><b>66.8% Macro Field EM</b><small>Rebuilt end to end: 732 × 100 values match the archive</small></li>
-      </ol>
-      <ol class="flow flow-2">
-        <li class="node"><span class="k">Ranker training</span><b>Group-disjoint split</b><small>Seed 61 holdout: Name EM 15.4% → 46.2% · final refit on 100 MyKad cards</small></li>
-        <li class="node"><span class="k">Model file</span><b>name_ranker.joblib</b><small>Features and metadata saved with it <span class="xref">used in B · MyKad</span></small></li>
-      </ol>
-    </div>
-
-  </div>
+  <figure class="arch-fig card">
+    <div class="arch-scroll"><svg class="arch-svg" viewBox="-2 0 1060 712" role="img" aria-labelledby="archTitle archDesc"><title id="archTitle">Fieldwise model pipeline</title><desc id="archDesc">A photo is prepared, read by the PP-OCRv6 detector and recogniser, then routed to an MRZ parser, a MyKad parser with a RandomForest name ranker, eight layout specialists, or a generic parser. Results are validated with review reasons and returned as JSON.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><g class="b-rule"><rect x="0" y="10" width="184" height="124" rx="4"/><text class="kick " x="12" y="30">01 · Input</text><text class="ttl" x="12" y="50">ID photo</text><text class="dt" x="12" y="70">JPG or PNG, any size</text><text class="dt" x="12" y="86">phone photo or scan</text></g><g class="b-rule"><rect x="218" y="10" width="184" height="124" rx="4"/><text class="kick " x="230" y="30">02 · Prepare</text><text class="ttl" x="230" y="50">Resize and enhance</text><text class="dt" x="230" y="70">longest side ≤ 1600 px</text><text class="dt" x="230" y="86">raw · gray · gray + CLAHE</text><text class="dt" x="230" y="102">auto: CLAHE if dark or flat</text></g><g class="b-model"><rect x="436" y="10" width="184" height="124" rx="4"/><text class="kick " x="448" y="30">03 · Detect</text><text class="ttl" x="448" y="50">PP-OCRv6 detector</text><text class="dt" x="448" y="70">Medium · input ≤ 960 px</text><text class="dt" x="448" y="86">finds every text region</text><text class="dt" x="448" y="102">→ box polygons</text></g><g class="b-model"><rect x="654" y="10" width="184" height="124" rx="4"/><text class="kick " x="666" y="30">04 · Recognise</text><text class="ttl" x="666" y="50">PP-OCRv6 recogniser</text><text class="dt" x="666" y="70">Medium · batch of 8</text><text class="dt" x="666" y="86">reads each box</text><text class="dt" x="666" y="102">→ text + confidence</text></g><g class="b-rule"><rect x="872" y="10" width="184" height="124" rx="4"/><text class="kick " x="884" y="30">05 · OCR items</text><text class="ttl" x="884" y="50">Text lines</text><text class="dm" x="884" y="70">{text, confidence, bbox}</text><text class="dt" x="884" y="86">boxes scaled back to</text><text class="dt" x="884" y="102">the original photo</text></g><line class="ar" x1="186" y1="72.0" x2="214" y2="72.0" marker-end="url(#ah)"/><line class="ar" x1="404" y1="72.0" x2="432" y2="72.0" marker-end="url(#ah)"/><line class="ar" x1="622" y1="72.0" x2="650" y2="72.0" marker-end="url(#ah)"/><line class="ar" x1="840" y1="72.0" x2="868" y2="72.0" marker-end="url(#ah)"/><path class="br" d="M436 142 V148 H838 V142"/><text class="dm" x="637.0" y="166" text-anchor="middle">RapidOCR · ONNX Runtime on CPU, 2 threads · weights pinned by SHA-256</text><path class="ar" d="M964.0 136 V200 H75.0 V230" marker-end="url(#ah)" fill="none"/><g class="b-hub"><rect x="0" y="236" width="150" height="466" rx="4"/><text class="kick " x="12" y="256">06 · Route</text><text class="ttl" x="12" y="276">Layout router</text><text class="dt" x="12" y="296">checks run in order,</text><text class="dt" x="12" y="312">first match wins:</text><text class="dt" x="12" y="328"></text><text class="dt" x="12" y="344">1  MRZ lines?</text><text class="dt" x="12" y="360">2  MyKad + ID no.?</text><text class="dt" x="12" y="376">3  layout keywords?</text><text class="dt" x="12" y="392">4  anything else</text></g><line class="ar" x1="152" y1="289.0" x2="182" y2="289.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="186" y="236" width="204" height="106" rx="4"/><text class="kick " x="198" y="256">If MRZ found</text><text class="ttl" x="198" y="276">Find MRZ lines</text><text class="dt" x="198" y="296">TD3 passport: 2 × 44</text><text class="dt" x="198" y="312">TD1 ID card: 3 × 30</text></g><line class="ar" x1="392" y1="289.0" x2="410" y2="289.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="414" y="236" width="204" height="106" rx="4"/><text class="kick " x="426" y="256">step 2</text><text class="ttl" x="426" y="276">Read the name block</text><text class="dm" x="426" y="296">SURNAME&lt;&lt;GIVEN&lt;NAMES</text><text class="dt" x="426" y="312">→ given names + surname</text></g><line class="ar" x1="620" y1="289.0" x2="638" y2="289.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="642" y="236" width="204" height="106" rx="4"/><text class="kick " x="654" y="256">step 3</text><text class="ttl" x="654" y="276">Verify birth date</text><text class="dt" x="654" y="296">YYMMDD + check digit</text><text class="dt" x="654" y="312">weights 7-3-1, else rejected</text></g><line class="ar" x1="152" y1="409.0" x2="182" y2="409.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="186" y="356" width="204" height="106" rx="4"/><text class="kick " x="198" y="376">If MyKad + ID number</text><text class="ttl" x="198" y="396">Candidate spans</text><text class="dt" x="198" y="416">1 or 2 adjacent lines</text><text class="dt" x="198" y="432">≥ 60% letters, labels dropped</text></g><line class="ar" x1="392" y1="409.0" x2="410" y2="409.0" marker-end="url(#ah)"/><g class="b-model"><rect x="414" y="356" width="204" height="106" rx="4"/><text class="kick " x="426" y="376">step 2</text><text class="ttl" x="426" y="396">Name ranker</text><text class="dt" x="426" y="416">RandomForest · 500 trees</text><text class="dt" x="426" y="432">15 layout, confidence and</text><text class="dt" x="426" y="448">text-shape features</text></g><line class="ar" x1="620" y1="409.0" x2="638" y2="409.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="642" y="356" width="204" height="106" rx="4"/><text class="kick " x="654" y="376">step 3</text><text class="ttl" x="654" y="396">Fill the fields</text><text class="dt" x="654" y="416">name = top-scored span</text><text class="dt" x="654" y="432">birth date from ID number</text><text class="dt" x="654" y="448">address: lines to postcode</text></g><line class="ar" x1="152" y1="529.0" x2="182" y2="529.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="186" y="476" width="204" height="106" rx="4"/><text class="kick " x="198" y="496">If layout keywords</text><text class="ttl" x="198" y="516">Detect the layout</text><text class="dt" x="198" y="536">8 layouts: EU licence, PT,</text><text class="dt" x="198" y="552">ES, CZ, CL, TR, UA, HK</text></g><line class="ar" x1="392" y1="529.0" x2="410" y2="529.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="414" y="476" width="204" height="106" rx="4"/><text class="kick " x="426" y="496">step 2</text><text class="ttl" x="426" y="516">Template parser</text><text class="dt" x="426" y="536">label → value positions</text><text class="dt" x="426" y="552">per layout</text></g><line class="ar" x1="620" y1="529.0" x2="638" y2="529.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="642" y="476" width="204" height="106" rx="4"/><text class="kick " x="654" y="496">step 3</text><text class="ttl" x="654" y="516">Check the format</text><text class="dt" x="654" y="536">birth date must be</text><text class="dt" x="654" y="552">YYYY-MM-DD</text></g><line class="ar" x1="152" y1="649.0" x2="182" y2="649.0" marker-end="url(#ah)"/><g class="b-warn"><rect x="186" y="596" width="432" height="106" rx="4"/><text class="kick stamp" x="198" y="616">Otherwise</text><text class="ttl" x="198" y="636">Generic parser</text><text class="dt" x="198" y="656">best-effort name and birth date</text><text class="dt" x="198" y="672">address left empty</text></g><line class="ar" x1="620" y1="649.0" x2="638" y2="649.0" marker-end="url(#ah)"/><g class="b-warn"><rect x="642" y="596" width="204" height="106" rx="4"/><text class="kick stamp" x="654" y="616">step 2</text><text class="ttl" x="654" y="636">Flag it</text><text class="dt" x="654" y="656">route = UNKNOWN_ROUTE</text><text class="dt" x="654" y="672">“Unknown document layout”</text></g><line class="ar" x1="848" y1="289.0" x2="861" y2="289.0"/><line class="ar" x1="848" y1="409.0" x2="861" y2="409.0"/><line class="ar" x1="848" y1="529.0" x2="861" y2="529.0"/><line class="ar" x1="848" y1="649.0" x2="861" y2="649.0"/><line class="ar" x1="861" y1="289.0" x2="861" y2="649.0"/><line class="ar" x1="861" y1="331.0" x2="872" y2="331.0" marker-end="url(#ah)"/><g class="b-rule"><rect x="876" y="236" width="180" height="190" rx="4"/><text class="kick " x="888" y="256">07 · Validate</text><text class="ttl" x="888" y="276">Explain, never approve</text><text class="dt" x="888" y="296">missing name or birth date</text><text class="dt" x="888" y="312">→ added to review reasons</text><text class="dt" x="888" y="328"></text><text class="dt" x="888" y="344">OCR confidence is not</text><text class="dt" x="888" y="360">calibrated, so a person</text><text class="dt" x="888" y="376">always checks the result</text></g><line class="ar" x1="966.0" y1="428" x2="966.0" y2="458" marker-end="url(#ah)"/><g class="b-hub"><rect x="876" y="462" width="180" height="240" rx="4"/><text class="kick " x="888" y="482">08 · Output</text><text class="ttl" x="888" y="502">Fields + evidence</text><text class="dm" x="888" y="522">name</text><text class="dm" x="888" y="538">birth_date</text><text class="dm" x="888" y="554">address</text><text class="dm" x="888" y="570">route</text><text class="dm" x="888" y="586">review_reasons</text><text class="dm" x="888" y="602">text boxes + scores</text><text class="dm" x="888" y="618">needs_review: true</text></g></svg></div>
+    <figcaption class="arch-legend">
+      <span><i class="sw sw-model"></i>Learned model: PP-OCRv6 detector and recogniser (pretrained), name ranker (trained on 100 labeled MyKad cards)</span>
+      <span><i class="sw sw-rule"></i>Rules and parsers</span>
+      <span class="arch-hint">Scroll sideways to see the whole diagram →</span>
+    </figcaption>
+  </figure>
 </section>
 
 <!-- 4 · RESULTS -->
@@ -291,8 +253,8 @@
   </div>
 </section>
 
-<!-- 8 · LIMITS + TEAM -->
-<section class="wrap block cols2">
+<!-- 8 · LIMITS -->
+<section class="wrap block">
   <article class="card">
     <p class="label">08 · What it cannot do yet</p>
     <ul>
@@ -302,15 +264,6 @@
       <li>Next: card localisation, better layout routing, targeted field OCR and an identity-disjoint end-to-end test.</li>
     </ul>
   </article>
-  <article class="card">
-    <p class="label">09 · Team Ketolak Pacil</p>
-    <ul class="team">
-      <li><b>Orie Abyan Maulana</b><span class="todo">[role to fill in]</span></li>
-      <li><b>Aditya Akbar</b><span><span class="todo">[role to fill in]</span> · <a href="https://github.com/Ditt-A/RobustIdentityCardOCR">VeriID web app</a></span></li>
-      <li><b>Khansa Firyal Adiila</b><span class="todo">[role to fill in]</span></li>
-    </ul>
-    <p class="muted">Final project, Data Science Academy COMPFEST 18.</p>
-  </article>
 </section>
 
 </main>
@@ -318,7 +271,7 @@
 <footer class="foot wrap">
   <p class="mrz" aria-hidden="true">P&lt;UTOFIELDWISE&lt;&lt;IDENTITY&lt;DOCUMENT&lt;OCR&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
   <div class="row">
-    <span>Fieldwise · built by Team Ketolak Pacil for Data Science Academy, COMPFEST 18</span>
+    <span>Fieldwise · Data Science Academy, COMPFEST 18</span>
     <span><a href="https://github.com/maulnite/identity-document-ocr-compfest18">GitHub</a> · <a href="#demo">Demo</a></span>
   </div>
 </footer>
