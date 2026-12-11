@@ -6,10 +6,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from .io import project_root, sha256_file
+from .io import MissingPrivateData, project_root, sha256_file
 
 
 def load_ground_truth(path: Path) -> pd.DataFrame:
+    if not path.is_file():
+        raise MissingPrivateData("Ground-truth CSV lokal belum tersedia.")
     records = []
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.reader(handle)
@@ -31,6 +33,8 @@ def load_ground_truth(path: Path) -> pd.DataFrame:
 def audit_archive(root: Path | None = None) -> dict:
     root = (root or project_root()).resolve()
     original = root / "original_project"
+    if not (original / "dataset/ground_truth.csv").is_file():
+        raise MissingPrivateData("Audit membutuhkan original archive privat yang dipulihkan secara lokal.")
     inventory = root / "archive/provenance/archive_inventory.csv"
     if not inventory.exists():
         inventory = root / "docs/archive_inventory.csv"

@@ -1,3 +1,5 @@
+> **Distribusi public:** dataset, frozen per-image evidence, dan notebook outputs personal tidak disertakan. Angka/verification lama adalah historical aggregate evidence; jalur yang membutuhkan data privat skip jika input lokal belum tersedia. Lihat [Dataset](DATASET.md).
+
 # Evaluation dan hasil
 
 ## Hasil yang direproduksi dari research evidence

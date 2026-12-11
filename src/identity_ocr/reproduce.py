@@ -147,6 +147,7 @@ def unknown_consensus(base: pd.DataFrame, proposals: pd.DataFrame) -> tuple[pd.D
 def run(output: Path, *, root: Path | None = None) -> dict:
     started = time.monotonic()
     evidence = Evidence.load(root)
+    evidence.require_available()
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     manifest = evidence.manifest()

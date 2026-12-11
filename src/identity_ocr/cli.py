@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from .io import read_table, write_json
+from .io import MissingPrivateData, read_table, write_json
 
 
 def parser() -> argparse.ArgumentParser:
@@ -71,6 +71,9 @@ def main() -> None:
             from .model_assets import ensure_models
             models = ensure_models(args.model_dir, args.ocr_size)
             print(json.dumps({"verification": "passed", "files": {key: str(path) for key, path in models.items()}}, indent=2))
+    except MissingPrivateData as error:
+        print(json.dumps({"status": "skipped", "reason": str(error)}, ensure_ascii=False))
+        return
     except ModuleNotFoundError as error:
         print(f"identity-ocr: dependency opsional belum tersedia ({error.name}); install paket dengan extra yang sesuai: pip install -e '.[ocr,notebooks]'", file=sys.stderr)
         raise SystemExit(2) from error

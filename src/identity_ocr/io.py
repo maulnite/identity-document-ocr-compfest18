@@ -12,6 +12,15 @@ import numpy as np
 import pandas as pd
 
 
+class MissingPrivateData(FileNotFoundError):
+    """A deliberately excluded private input is required for this operation."""
+
+    def __init__(self, detail: str = ""):
+        message = ("Dataset/evidence privat tidak disertakan dalam repository public. "
+                   "Letakkan data yang berhak Anda gunakan secara lokal sesuai docs/DATASET.md.")
+        super().__init__(message + (" " + detail if detail else ""))
+
+
 def natural_key(value: str) -> list:
     return [int(part) if part.isdigit() else part.casefold() for part in re.split(r"(\d+)", str(value))]
 
@@ -81,6 +90,14 @@ class Evidence:
 
     def read(self, name: str, required: tuple[str, ...] = ()) -> pd.DataFrame:
         return read_table(self.paths[name], required)
+
+    def missing_inputs(self) -> list[str]:
+        return [name for name, path in self.paths.items() if not path.is_file()]
+
+    def require_available(self) -> None:
+        missing = self.missing_inputs()
+        if missing:
+            raise MissingPrivateData(f"Research reproduction memerlukan {len(missing)} input privat yang belum tersedia.")
 
     def manifest(self) -> dict[str, dict[str, Any]]:
         return {name: {"path": str(path.relative_to(self.root)), "bytes": path.stat().st_size, "sha256": sha256_file(path)}

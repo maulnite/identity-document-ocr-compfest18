@@ -11,7 +11,7 @@ import pandas as pd
 
 from .dataset import load_ground_truth
 from .inference import RawImagePipeline
-from .io import natural_key, project_root, sha256_file, write_frame, write_json
+from .io import MissingPrivateData, natural_key, project_root, sha256_file, write_frame, write_json
 from .metrics import aggregate, score_prediction_rows
 
 
@@ -19,13 +19,15 @@ def run(output: Path, *, root: Path | None = None, model_dir: Path, limit: int |
     root = (root or project_root()).resolve()
     if limit is not None and limit < 1:
         raise ValueError("--limit harus positif.")
-    output = output.resolve()
-    output.mkdir(parents=True, exist_ok=False)
     truth_path = root / "original_project/dataset/ground_truth.csv"
     truth = load_ground_truth(truth_path).sort_values("filename", key=lambda values: values.map(natural_key)).reset_index(drop=True)
     if limit is not None and limit < len(truth):
         # Fixed, evenly spaced filenames; no outcome-based case selection.
         truth = truth.iloc[np.linspace(0, len(truth) - 1, limit, dtype=int)].copy()
+    if any(not (root / "original_project/dataset/images" / filename).is_file() for filename in truth.filename):
+        raise MissingPrivateData("Raw benchmark memerlukan gambar lokal untuk semua baris yang dipilih.")
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
     pipeline = RawImagePipeline(model_dir, ranker=ranker, size=size)
     started = time.perf_counter()
     manifest = {"created_at_utc": datetime.now(timezone.utc).isoformat(), "run_type": "raw-image development diagnostic",

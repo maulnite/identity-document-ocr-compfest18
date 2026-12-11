@@ -11,6 +11,9 @@ from identity_ocr.reproduce import run
 
 @pytest.mark.integration
 def test_complete_reproduction_and_persisted_model(tmp_path):
+    evidence = Evidence.load()
+    if evidence.missing_inputs():
+        pytest.skip("Dataset/evidence privat tidak disertakan; lihat docs/DATASET.md untuk local setup.")
     output = tmp_path / "reproduction"
     report = run(output)
     evidence = Evidence.load()

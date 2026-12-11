@@ -1,3 +1,5 @@
+> **Distribusi public:** dataset, frozen per-image evidence, dan notebook outputs personal tidak disertakan. Angka/verification lama adalah historical aggregate evidence; jalur yang membutuhkan data privat skip jika input lokal belum tersedia. Lihat [Dataset](DATASET.md).
+
 # Model cards dan artifact contract
 
 ## Learned field ranker
@@ -35,7 +37,7 @@ Holdout validation memakai identity-disjoint split. Final artifact direfit pada 
 
 **Detector dan recognizer:** PP-OCRv6 Medium dalam ONNX format. Keduanya pretrained upstream; rebuild ini tidak melakukan OCR fine-tuning. Engine yang dipin adalah RapidOCR 3.9.2 dan ONNX Runtime 1.23.2 pada CPU.
 
-Weights tersimpan eksplisit pada `models/ocr/medium/`; filenames, official source URLs, ukuran, dan SHA-256 tercatat di [`models/ocr_weights.json`](../models/ocr_weights.json). Binaries disimpan pada [model release](https://github.com/maulnite/identity-document-ocr-compfest18/releases/tag/portfolio-models), sehingga tidak bergantung pada cache server lokal. `identity-ocr prepare-models` juga dapat memulihkannya dari pinned upstream URLs.
+Weights tersimpan eksplisit pada `models/ocr/medium/`; filenames, official source URLs, ukuran, dan SHA-256 tercatat di [`models/ocr_weights.json`](../models/ocr_weights.json). Binaries disimpan pada [model release](https://github.com/maulnite/identity-document-ocr-compfest18/releases/download/portfolio-models/portfolio_models.zip), sehingga tidak bergantung pada cache server lokal. `identity-ocr prepare-models` juga dapat memulihkannya dari pinned upstream URLs.
 
 Runtime raw backend memakai whole-image resize, OCR, specialist parsing, dan optional learned field ranker. `configs/inference.json` mengatur model tier dan resource limits. Tidak ada requirement GPU untuk jalur yang sudah diuji.
 
@@ -45,7 +47,7 @@ Runtime raw backend memakai whole-image resize, OCR, specialist parsing, dan opt
 - Original Siamese linker `.pt` dan preprocessors tidak berada di ZIP sumber, meskipun training/save code ada.
 - DINOv2 dan face-linking experiments memiliki historical source, tanpa lengkapnya retained experiment artifacts.
 
-Historical hybrid predictions tetap dipertahankan sebagai evidence. New raw backend secara eksplisit memakai PP-OCRv6 recognizer; ia tidak diklaim identik dengan archived hybrid model. Semua original files dalam ZIP telah diarsipkan, tetapi arsip tersebut bukan keseluruhan remote training workspace.
+Historical hybrid predictions dipertahankan hanya sebagai private local evidence. New raw backend secara eksplisit memakai PP-OCRv6 recognizer; ia tidak diklaim identik dengan archived hybrid model. Semua original files dalam ZIP telah diarsipkan, tetapi arsip tersebut bukan keseluruhan remote training workspace.
 
 ## Upstream references
 

@@ -39,6 +39,23 @@ models/ocr/
 *.egg-info/
 build/
 dist/
-# Preserve the full original archive contents, including nested archives/bytecode.
-!original_project/
-!original_project/**
+# Private source material must never be committed.
+
+original_project/
+datasets/
+data/private/
+**/ground_truth*
+**/predictions*.csv
+**/test_predictions.csv
+**/field_proposals*
+**/*_candidates.csv
+**/ocr_*.parquet
+**/evidence.jsonl
+**/prediction*.json
+*.jsonl
+*.tar
+*.7z
+*.bmp
+*.webp
+*.tiff
+*.heic

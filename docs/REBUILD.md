@@ -1,3 +1,5 @@
+> **Distribusi public:** dataset, frozen per-image evidence, dan notebook outputs personal tidak disertakan. Angka/verification lama adalah historical aggregate evidence; jalur yang membutuhkan data privat skip jika input lokal belum tersedia. Lihat [Dataset](DATASET.md).
+
 # Catatan rebuild portofolio
 
 ## Masalah pada layout sebelumnya
@@ -15,11 +17,11 @@ Repository sebelumnya berorientasi pada pengarsipan: banyak source scripts salin
 7. Menjalankan raw diagnostic 24 gambar tanpa frozen prediction lookup.
 8. Menambahkan tests untuk parity, metrics, data boundaries, peer self-exclusion, split, CSV quoting, MRZ checks, dan config errors.
 9. Menyusun 26 experiments secara kronologis dengan nama tujuan, serta status evidence yang eksplisit.
-10. Mengganti notebook submission sebagai entry point dengan curated notebooks yang memakai package aktif dan menyertakan executed outputs.
+10. Mengganti notebook submission sebagai entry point dengan curated notebooks yang memakai package aktif. Setelah sanitization, tracked notebooks disimpan tanpa output; executed copies tetap lokal.
 
 ## Yang dipertahankan
 
-Original files, source provenance, urutan eksperimen, archived metrics, dan competition output tetap dipertahankan. Algorithms tidak diklaim sebagai research baru hanya karena di-refactor. Pretrained OCR tidak diklaim dilatih ulang.
+Source provenance, urutan eksperimen, dan metrik agregat dipertahankan public. Original files dan competition predictions dipertahankan hanya pada backup privat lokal. Algorithms tidak diklaim sebagai research baru hanya karena di-refactor. Pretrained OCR tidak diklaim dilatih ulang.
 
 ## Yang belum menjadi hasil baru
 
@@ -33,8 +35,6 @@ Full end-to-end evaluation pada seluruh raw images, independent unseen-identity 
 - [`models/`](../models/): checkpoint binaries dan model metadata.
 - [CI template](../automation/github-actions-checks.yml): package tests dan original-archive audit. Belum aktif karena akses publikasi GitHub tidak memiliki scope `workflow`; hasil tests yang dilaporkan berasal dari local run.
 
-## Verifikasi pemulihan dari GitHub
+## Verifikasi historis dan sanitization
 
-Checkout baru dari remote lolos 10 tests dan audit seluruh 896 original files, dengan dependencies pada isolated environment yang sudah tersedia. Kedua ZIP Release diunduh ulang; SHA-256, CRC dan checksum setiap member diperiksa. Final/holdout rankers dimuat dari hasil ekstraksi, lalu raw-image inference berhasil dengan network connections diblokir. Ini memverifikasi pemulihan model tanpa cache awal.
-
-Lihat [remote verification report](../artifacts/reports/remote_verification.json) dan [recovery logs](https://github.com/maulnite/identity-document-ocr-compfest18/releases/download/portfolio-models/recovery_verification.zip). Pengujian ini dijalankan lokal terhadap remote checkout; GitHub Actions tetap berupa template.
+Verifikasi pemulihan lama dipertahankan hanya sebagai metadata historis. Untuk audit riwayat bersih, sample tersensor, pytest dan status remote/Release terbaru, lihat [cleanup report](privacy/REPORT.md). Raw recovery logs tidak menjadi public setup dependency.

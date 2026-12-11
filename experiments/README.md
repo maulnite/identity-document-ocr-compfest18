@@ -1,3 +1,5 @@
+> **Distribusi public:** dataset, frozen per-image evidence, dan notebook outputs personal tidak disertakan. Angka/verification lama adalah historical aggregate evidence; jalur yang membutuhkan data privat skip jika input lokal belum tersedia. Lihat [Dataset](../docs/DATASET.md).
+
 # Experiment journal
 Urutan berikut mengikuti source eksperimen dalam ZIP asli. Nama eksperimen menjelaskan tujuannya; pemetaan label dan path asli tersedia di [source provenance](../archive/provenance/experiment_sources.csv).
 **Status bukti:** `reproduced` = dijalankan ulang melalui package baru; `frozen_inputs` = evidence/checkpoint tersedia dan dipakai; `historical_source` = source tersedia, experiment penuh belum dijalankan ulang.

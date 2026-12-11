@@ -1,54 +1,49 @@
-# Dataset dan data contract
+# Dataset privat dan local setup
 
-## Dataset yang disertakan
+Foto dokumen identitas serta ground truth berisi nama, tanggal lahir, alamat, wajah, dan nomor identitas. **Data tersebut tidak disertakan dalam distribusi public.** Per-image OCR, predictions, candidate spans, notebook outputs, dan data archives juga bersifat privat. Jangan mengunduh data pribadi dari Release lama sebagai public quickstart.
 
-| Komponen | Jumlah |
-|---|---:|
-| Raw identity images | 732 |
-| Labeled images | 632 |
-| Unlabeled competition images | 100 |
-| Label-derived groups pada labeled set | 152 |
-| Repeated groups / captures di dalamnya | 26 / 506 |
-| Address-present labeled records | 112 |
-| Blank Address labeled records | 520 |
+## Pilih kebutuhan Anda
 
-Source berada di `original_project/dataset/`. Seluruh original files dipertahankan, termasuk spreadsheet. `identity-ocr audit` memeriksa file set dan SHA-256 terhadap original inventory sebelum melaporkan cohort counts.
+| Workflow | Input lokal |
+|---|---|
+| Unit tests dan aggregate analysis | Tidak perlu dataset |
+| Single-image inference | Gambar yang berhak diproses, misalnya `data/private/input.jpg` |
+| Raw benchmark | `original_project/dataset/images/` dan `original_project/dataset/ground_truth.csv` |
+| Frozen research reproduction | Seluruh frozen evidence yang dipetakan pada `archive/provenance/inputs.json` |
+| Original archive audit | Salinan lengkap original archive privat, termasuk inventory 896 files |
 
-## Ground-truth CSV
-
-Schema sumber:
+## Path yang diharapkan
 
 ```text
-filename,name,birth_date,address
+original_project/                    # ignored, lokal saja
+├── dataset/
+│   ├── images/                      # original research cohort: 732 images
+│   ├── ground_truth.csv             # 632 labeled rows
+│   └── ground_truth.xlsx            # optional source workbook; tidak dibaca runner
+└── v27-28/compfest/compfest_academy_project/
+    └── V27_REPRODUCIBLE_BUNDLE/      # frozen OCR/proposals/references untuk reproduce
+
+data/private/input.jpg              # arbitrary local input untuk infer
+artifacts/runs/                      # private generated predictions/evidence
 ```
 
-Sebanyak 131 data rows terbungkus sebagai satu CSV field yang masih memuat record empat kolom di dalamnya. `identity_ocr.dataset.load_ground_truth()` melakukan satu tambahan CSV parse pada rows tersebut, lalu memeriksa row width dan unique filenames. Source CSV tidak ditulis ulang.
+Pemilik data dapat menyalin **backup privat yang berhak diakses** ke path tersebut secara lokal. Contoh untuk original archive lengkap:
 
-Setelah parsing, seluruh 632 rows memiliki Name dan DOB; 112 rows memiliki nonblank Address. Raw XLSX date cells dapat memakai Excel serial dates/number formats. Untuk reproduksi archived benchmark, normalized labels dalam frozen table menjadi scoring reference; untuk raw-image diagnostic, labels berasal dari repaired CSV parser.
+```bash
+cp -a /path/to/authorized-private-backup/original_project ./
+git check-ignore original_project/dataset/ground_truth.csv
+```
 
-## Schemas aktif
+Jangan menjalankan `git add -f` untuk data. Backup server berada di luar working copy dan tidak merupakan artifact publik.
 
-| Artifact | Kolom penting |
-|---|---|
-| Scored research predictions | `filename`, `has_ground_truth`, `*_gt`, `*_pred`, per-field/record metrics, retained metadata |
-| OCR line | `text`, `confidence`, `bbox` sebagai empat `(x,y)` points |
-| Image-only output | `filename`, `input_sha256`, `name`, `birth_date`, `address`, `route`, `ocr_items`, `quality`, `needs_review`, `configuration` |
-| Model metadata | `sha256`, training role/count, feature schema, hyperparameters, sklearn version, validation scope |
+## Ground-truth schema
 
-Image-only inference tidak membaca `*_gt`, `identity_group`, atau frozen prediction tables. Benchmark runner menggabungkan ground truth setelah `predict(image)` selesai.
+CSV memakai columns `filename,name,birth_date,address`; tanggal dinormalisasi ke `YYYY-MM-DD`. Source CSV mempunyai sebagian whole-record quoting yang diperbaiki oleh loader. Tidak ada contoh nilai identitas asli dalam panduan ini. Research cohort terdiri dari 632 labeled dan 100 test images; 112 labeled rows memiliki alamat nonempty.
 
-## Families dan routes
+## Jika data belum tersedia
 
-Coarse labeled families terdiri dari 100 MyKad, 182 MRZ documents, dan 350 Generic ID. `Generic ID` merupakan routing bucket yang mencakup beberapa country/layout specialists. Sebanyak 147 labeled records tidak memperoleh stable specialist route pada archived analysis.
+`identity-ocr reproduce`, `identity-ocr benchmark`, dan `identity-ocr audit` mencetak JSON `status: skipped` beserta alasannya dan tidak membuat run output. Dataset-dependent integration test memakai `pytest.skip` dengan petunjuk panduan ini. Unit tests tetap memakai synthetic fixtures dan harus lulus.
 
-Detailed specialists mencakup EU driving licences, Ukraine passport, HK mainland permit, Turkey ID, Czech ID, Chile ID, Spain ID, dan Portugal citizen card. Routing metadata dalam archived evidence merupakan pipeline-assisted diagnostics; bukan independent route-accuracy annotation.
+## Specimen public
 
-## Grouping dan leakage
-
-Historical identity groups diturunkan dari normalized labels. Groups tersebut tidak membuktikan jumlah orang unik. Banyak captures memiliki label yang sama sehingga random image split berisiko mempertemukan satu group pada train dan validation.
-
-Supervised name-ranker validation memakai group-disjoint split. Peer consensus memakai known groups dan document-level calibration/validation; peer evidence dapat melewati batas split itu. [Evaluation](EVALUATION.md) menjelaskan batas klaim masing-masing protocol.
-
-## Penyimpanan
-
-Original images/labels dan notebook examples bersifat public sesuai keputusan publikasi pemilik proyek. Generated run files berada di `artifacts/runs/`; aggregate reports di `artifacts/reports/`. `original_project/` adalah immutable evidence; jangan memodifikasinya untuk menjalankan eksperimen baru.
+[Samples](assets/samples/README.md) adalah tiga ilustrasi SVG sintetis dengan blok solid pada seluruh area personal, tanpa ground truth dan tanpa embedded image. Samples tidak dipakai untuk mengklaim accuracy OCR.

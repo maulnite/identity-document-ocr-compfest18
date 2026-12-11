@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Execute the curated notebooks with this interpreter; preserve an execution record."""
+"""Execute notebooks only into ignored local copies; preserve clean public notebooks."""
 from pathlib import Path
 import argparse
 import sys
@@ -13,8 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--in-place", action="store_true", help="Update the published notebook outputs")
-    args = parser.parse_args()
+    parser.parse_args()
     for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)
@@ -26,7 +25,7 @@ def main() -> None:
         finally:
             if manager.has_kernel:
                 manager.shutdown_kernel(now=True)
-        destination = path if args.in_place else ROOT / "artifacts/runs/notebooks" / path.name
+        destination = ROOT / "artifacts/runs/notebooks" / path.name
         destination.parent.mkdir(parents=True, exist_ok=True)
         nbformat.write(notebook, destination)
         print(f"{path.name}: {sum(cell.cell_type == 'code' for cell in notebook.cells)} code cells passed", flush=True)

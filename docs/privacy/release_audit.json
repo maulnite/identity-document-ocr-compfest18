@@ -1,0 +1,422 @@
+{
+  "assets": [
+    {
+      "filename": "FINAL.PROJECT.DSA.COMPFEST.18.zip",
+      "bytes": 386952264,
+      "sha256": "9bff69224730a099df2955643f4ed93e743ca444e882073e797ad7dc2e37017c",
+      "crc": "passed",
+      "contains_personal_data": true,
+      "member_counts": {
+        "files": 896,
+        ".pdf": 3,
+        ".ipynb": 3,
+        ".csv": 15,
+        ".xlsx": 1,
+        ".jpg": 732,
+        ".zip": 2,
+        ".py": 63,
+        ".md": 15,
+        ".json": 4,
+        ".parquet": 8,
+        ".txt": 5,
+        ".pyc": 44,
+        ".png": 1
+      },
+      "payload_examples": [
+        "FINAL PROJECT DSA COMPFEST 18/additional/Ketolak_Pacil_Final_Pipeline_Driven_EDA_NaturalVisual_EXECUTED.ipynb",
+        "FINAL PROJECT DSA COMPFEST 18/additional/Ketolak_Pacil_OCR_Identity_Similarity_Ablation_PPvsSVTR.ipynb",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/ground_truth.xlsx",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_001.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_002.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_003.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_004.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_005.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_006.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_007.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_008.jpg",
+        "FINAL PROJECT DSA COMPFEST 18/dataset/images/image_009.jpg"
+      ],
+      "identity_literal_members": [
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/additional/Ketolak_Pacil_OCR_Identity_Similarity_Ablation_PPvsSVTR.ipynb",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/dataset/ground_truth.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/output/Notebook_ketolak pacil_COMPFEST18.ipynb",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/v27-28.zip!/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/v27-28.zip!/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/v27-28.zip!/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v28_generic_unknown_peer_consensus/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "FINAL PROJECT DSA COMPFEST 18/v27-28.zip!/compfest/compfest_academy_project/V27_REPRODUCIBLE_BUNDLE/results_v28_generic_unknown_peer_consensus/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        }
+      ],
+      "numerical_model_checks": [],
+      "release": "archive-v1"
+    },
+    {
+      "filename": "reproduction_artifacts.zip",
+      "bytes": 29328092,
+      "sha256": "9624f53499ef65ca72d1d0664ff3661df1267c2b53803ab7e5f12630a7bb53c5",
+      "crc": "passed",
+      "contains_personal_data": true,
+      "member_counts": {
+        "files": 132,
+        ".py": 13,
+        ".log": 3,
+        ".zip": 1,
+        ".csv": 46,
+        ".json": 23,
+        ".parquet": 22,
+        ".md": 6,
+        ".txt": 3,
+        ".png": 14,
+        ".ipynb": 1
+      },
+      "payload_examples": [
+        "data/private/embedded_evidence.zip!/results_v3_stable/ocr_raw.parquet",
+        "data/private/embedded_evidence.zip!/results_v3_stable/ocr_gray.parquet",
+        "data/private/embedded_evidence.zip!/results_v3_stable/ocr_gray_clahe.parquet",
+        "data/private/embedded_evidence.zip!/visuals/quality_examples.png",
+        "data/private/embedded_evidence.zip!/visuals/route_examples.png",
+        "data/private/embedded_evidence.zip!/visuals/same_identity_variation.png",
+        "data/private/embedded_evidence.zip!/visuals/preprocessing_candidates.png",
+        "data/private/embedded_evidence.zip!/visuals/ocr_transcript_hamzah.png",
+        "data/private/embedded_evidence.zip!/visuals/error_cases.png",
+        "data/private/embedded_evidence.zip!/visuals/ocr_bbox_evidence.png",
+        "data/private/final_project_executed.ipynb",
+        "data/private/final_project_run/artifacts/results_v3_stable/ocr_gray.parquet"
+      ],
+      "identity_literal_members": [
+        {
+          "path": "data/private/embedded_evidence.zip!/results_v28_generic_unknown_peer_consensus/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "data/private/embedded_evidence.zip!/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "data/private/final_project_executed.ipynb",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "data/private/final_project_run/artifacts/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "data/private/final_project_run/artifacts/results_v28_generic_unknown_peer_consensus/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/reference_outputs/results_v27_fuzzy_peer_medoid_names/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v24_ukraine_latin_route_gate/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v24_ukraine_latin_route_gate/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v25_mykad_address_format_gate/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v25_mykad_address_format_gate/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v26_mykad_name_span_ranker/name_span_candidates.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v26_mykad_name_span_ranker/name_span_decisions.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v26_mykad_name_span_ranker/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v26_mykad_name_span_ranker/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v26_mykad_name_span_ranker/validation_name_span_decisions.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v27_fuzzy_peer_medoid_names/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v27_fuzzy_peer_medoid_names/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v28_generic_unknown_peer_consensus/predictions_candidate.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "pipeline/results_v28_generic_unknown_peer_consensus/predictions_released.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        }
+      ],
+      "numerical_model_checks": [],
+      "release": "archive-v1"
+    },
+    {
+      "filename": "reproduced_outputs.zip",
+      "bytes": 13590602,
+      "sha256": "4bddc8244d885c4da2a31562bfd54260f1360efd86cf3ebc74bd38e6ab73ceea",
+      "crc": "passed",
+      "contains_personal_data": true,
+      "member_counts": {
+        "files": 49,
+        ".jsonl": 1,
+        ".json": 20,
+        ".csv": 14,
+        ".parquet": 7,
+        ".txt": 1,
+        ".joblib": 2,
+        ".log": 3,
+        ".xml": 1
+      },
+      "payload_examples": [
+        "raw_diagnostic/predictions.parquet",
+        "reproduction/address_formatting/predictions.parquet",
+        "reproduction/final/predictions.parquet",
+        "reproduction/latin_name_selection/predictions.parquet",
+        "reproduction/name_span_ranking/predictions.parquet",
+        "reproduction/route_peer_refinement/predictions.parquet",
+        "reproduction/unknown_layout_consensus/predictions.parquet"
+      ],
+      "identity_literal_members": [
+        {
+          "path": "raw_diagnostic/evidence.jsonl",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "raw_diagnostic/predictions.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/address_formatting/predictions.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/final/predictions.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/latin_name_selection/predictions.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/name_span_ranking/holdout_name_decisions.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/name_span_ranking/name_decisions.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/name_span_ranking/name_span_candidates.csv",
+          "matched_pattern_types": [
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/name_span_ranking/predictions.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/route_peer_refinement/predictions.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        },
+        {
+          "path": "reproduction/unknown_layout_consensus/predictions.csv",
+          "matched_pattern_types": [
+            "identity_number",
+            "name"
+          ]
+        }
+      ],
+      "numerical_model_checks": [],
+      "release": "portfolio-models"
+    },
+    {
+      "filename": "portfolio_models.zip",
+      "bytes": 114565009,
+      "sha256": "92b1a2b0659a39734caed56a206a0d0e845f9c1633426b42eff05cf63e3644d4",
+      "crc": "passed",
+      "contains_personal_data": false,
+      "member_counts": {
+        "files": 9,
+        ".joblib": 2,
+        ".json": 5,
+        ".onnx": 2
+      },
+      "payload_examples": [],
+      "identity_literal_members": [],
+      "numerical_model_checks": [
+        {
+          "path": "models/name_ranker.joblib",
+          "type": "RandomForestRegressor",
+          "features": 15,
+          "feature_names_are_generic": true,
+          "stored_training_strings": false
+        },
+        {
+          "path": "models/validation/name_ranker.joblib",
+          "type": "RandomForestRegressor",
+          "features": 15,
+          "feature_names_are_generic": true,
+          "stored_training_strings": false
+        }
+      ],
+      "release": "portfolio-models"
+    },
+    {
+      "filename": "recovery_verification.zip",
+      "bytes": 4337,
+      "sha256": "e6d089d9f7df7f764193ab745e7742086a0d7716013f13a02cec71758d61239f",
+      "crc": "passed",
+      "contains_personal_data": false,
+      "member_counts": {
+        "files": 7,
+        ".log": 3,
+        ".xml": 1,
+        ".json": 2,
+        ".py": 1
+      },
+      "payload_examples": [],
+      "identity_literal_members": [],
+      "numerical_model_checks": [],
+      "release": "portfolio-models"
+    }
+  ],
+  "release_mutations": false,
+  "method": "Release size/SHA-256 verified against GitHub metadata; ZIP CRC/nested members inspected; text compared against private identity literals; learned model feature storage checked. Master ZIP audited from an existing local backup with exactly the same GitHub Release SHA-256."
+}
