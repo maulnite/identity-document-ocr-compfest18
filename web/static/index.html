@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldwise · Identity document OCR · COMPFEST 18</title>
 <meta name="description" content="Fieldwise reads name, date of birth and address from photos of identity documents. Data Science Academy COMPFEST 18 final project.">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -14,6 +14,7 @@
   <a class="brand" href="#top"><span class="mark">FW</span> Fieldwise</a>
   <nav>
     <a href="#how">How it works</a>
+    <a href="#architecture">Architecture</a>
     <a href="#results">Results</a>
     <a href="#journey">Experiments</a>
     <a href="#engineering">Engineering</a>
@@ -96,10 +97,65 @@
   <div class="step-panel card" id="stepPanel" aria-live="polite"></div>
 </section>
 
+<!-- 3 · ARCHITECTURE -->
+<section id="architecture" class="wrap block">
+  <div class="sec-head">
+    <p class="label">03 · Architecture</p>
+    <h2>The whole system on one page</h2>
+    <p class="sub">Three parts: <b>A</b> the request path behind the live demo, <b>B</b> the image-only pipeline that runs on every photo, and <b>C</b> the offline research that trained the name ranker and produced the reported scores.</p>
+  </div>
+  <div class="arch">
+
+    <div class="lane">
+      <div class="lane-head"><span class="lane-tag">A</span><div><h3>Serving</h3><p>What happens when you press <b>Read document</b></p></div></div>
+      <ol class="flow">
+        <li class="node"><span class="k">Browser</span><b>Project page</b><small>GitHub Pages · static HTML, CSS and JS</small></li>
+        <li class="node"><span class="k">HTTPS · REST</span><b>Hugging Face Space</b><small>Gradio 5 · upload → call <code>/read</code> → result stream</small></li>
+        <li class="node"><span class="k">Python</span><b>run_ocr()</b><small>≤ 8 MB · EXIF rotation · one job at a time · temp files deleted</small></li>
+        <li class="node node-ink"><span class="k">Part B</span><b>RawImagePipeline</b><small>Photo in, fields and evidence out</small></li>
+      </ol>
+      <p class="back">← JSON goes back to the page: fields, review reasons and every text box, drawn on the canvas. Nothing is stored.</p>
+    </div>
+
+    <div class="lane">
+      <div class="lane-head"><span class="lane-tag">B</span><div><h3>Image-only pipeline</h3><p>Runs on every photo, never sees labels</p></div></div>
+      <ol class="flow">
+        <li class="node"><span class="k">1 · Prepare</span><b>Clean the photo</b><small>Resize to ≤ 1600 px · raw, auto, gray or CLAHE · brightness and contrast stats</small></li>
+        <li class="node"><span class="k">2 · Detect</span><b>PP-OCRv6 detector</b><small>Finds every text box on the image</small></li>
+        <li class="node"><span class="k">3 · Recognise</span><b>PP-OCRv6 recogniser</b><small>Reads each box: text + confidence</small></li>
+        <li class="node node-ink"><span class="k">4 · Route</span><b>Which document is it?</b><small>First matching rule wins ↓</small></li>
+      </ol>
+      <p class="engine">RapidOCR · ONNX Runtime on CPU, 2 threads · weights downloaded from the official store and checked with SHA-256</p>
+      <div class="routes">
+        <div class="route"><span class="if">If an MRZ is found</span><b>MRZ parser</b><small>TD3 passport or TD1 ID card · name from the MRZ name block · <b>birth date check digit verified</b></small></div>
+        <div class="route"><span class="if">If MyKad + ID number</span><b>MyKad parser</b><small>Name-span candidates → <b>RandomForest ranker</b>, 15 features <span class="xref">trained in C</span> · birth date from the ID number · conservative address</small></div>
+        <div class="route"><span class="if">If layout keywords match</span><b>8 layout specialists</b><small>EU driving licence, Portugal, Spain, Czech, Chile, Turkey, Ukraine, HK permit · name and birth date</small></div>
+        <div class="route weak"><span class="if">Otherwise</span><b>Unknown layout</b><small>Partial fields at best · always flagged for a person to check</small></div>
+      </div>
+      <div class="out"><span class="out-k">5 · Output</span><span class="pill">name</span><span class="pill">birth_date</span><span class="pill">address</span><span class="pill">route</span><span class="pill">review reasons</span><span class="pill">text boxes</span><span class="pill stamp">needs_review: always true</span></div>
+    </div>
+
+    <div class="lane offline">
+      <div class="lane-head"><span class="lane-tag">C</span><div><h3>Offline research</h3><p>Run once on the private dataset; not part of the live demo</p></div></div>
+      <ol class="flow">
+        <li class="node"><span class="k">Data · private</span><b>732 ID photos</b><small>632 labeled · never published</small></li>
+        <li class="node"><span class="k">Hybrid OCR</span><b>Raw, gray and CLAHE reads</b><small>Kept frozen so every later stage is comparable</small></li>
+        <li class="node"><span class="k">5 stages</span><b>Refinement</b><small>Latin names → address format → name ranking → route peers → unknown-layout consensus. Each kept only if a held-out check passed</small></li>
+        <li class="node node-ink"><span class="k">Result</span><b>66.8% Macro Field EM</b><small>Rebuilt end to end: 732 × 100 values match the archive</small></li>
+      </ol>
+      <ol class="flow flow-2">
+        <li class="node"><span class="k">Ranker training</span><b>Group-disjoint split</b><small>Seed 61 holdout: Name EM 15.4% → 46.2% · final refit on 100 MyKad cards</small></li>
+        <li class="node"><span class="k">Model file</span><b>name_ranker.joblib</b><small>Features and metadata saved with it <span class="xref">used in B · MyKad</span></small></li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
 <!-- 4 · RESULTS -->
 <section id="results" class="wrap block">
   <div class="sec-head">
-    <p class="label">03 · Results</p>
+    <p class="label">04 · Results</p>
     <h2>How often each field comes out exactly right</h2>
     <p class="sub">Evaluated on <b>632 labeled photos</b>. A field only counts if every character matches the label (exact match).</p>
   </div>
@@ -159,7 +215,7 @@
 <!-- 5 · EXPERIMENT JOURNEY -->
 <section id="journey" class="wrap block">
   <div class="sec-head">
-    <p class="label">04 · Experiments</p>
+    <p class="label">05 · Experiments</p>
     <h2>26 experiments, including the ones that did not make it</h2>
     <p class="sub">The path from a first OCR baseline to the final release. Filter by what happened to each idea.</p>
   </div>
@@ -175,7 +231,7 @@
 <!-- 6 · ENGINEERING -->
 <section id="engineering" class="wrap block">
   <div class="sec-head">
-    <p class="label">05 · Engineering</p>
+    <p class="label">06 · Engineering</p>
     <h2>Built so someone else can run it and get the same answer</h2>
   </div>
   <div class="cols3">
@@ -191,7 +247,7 @@
 <!-- 7 · DEMO -->
 <section id="demo" class="wrap block">
   <div class="sec-head">
-    <p class="label">06 · Live demo</p>
+    <p class="label">07 · Live demo</p>
     <h2>Try it yourself</h2>
     <p class="sub">Pick a synthetic specimen or upload a document you are allowed to process, then press <b>Read document</b>. It runs the real image-only pipeline on a free Hugging Face server, so the first run after a quiet period can take a minute or two. <b>Please do not upload your real ID.</b></p>
   </div>
@@ -238,7 +294,7 @@
 <!-- 8 · LIMITS + TEAM -->
 <section class="wrap block cols2">
   <article class="card">
-    <p class="label">07 · What it cannot do yet</p>
+    <p class="label">08 · What it cannot do yet</p>
     <ul>
       <li>It does <b>not</b> check whether a document is genuine, and has no liveness check.</li>
       <li>Confidence is not calibrated, so nothing should be auto-approved.</li>
@@ -247,7 +303,7 @@
     </ul>
   </article>
   <article class="card">
-    <p class="label">08 · Team Ketolak Pacil</p>
+    <p class="label">09 · Team Ketolak Pacil</p>
     <ul class="team">
       <li><b>Orie Abyan Maulana</b><span class="todo">[role to fill in]</span></li>
       <li><b>Aditya Akbar</b><span><span class="todo">[role to fill in]</span> · <a href="https://github.com/Ditt-A/RobustIdentityCardOCR">VeriID web app</a></span></li>
