@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Document OCR · Ketolak Pacil · COMPFEST 18</title>
+<meta name="description" content="Reading name, date of birth and address from photos of identity documents. Data Science Academy COMPFEST 18 final project.">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="mark">ID</span> Identity Document OCR</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#results">Results</a>
+    <a href="#journey">Experiments</a>
+    <a href="#engineering">Engineering</a>
+    <a class="btn btn-dark" href="#demo">Try the demo</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1 · HERO -->
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow">Data Science Academy · COMPFEST 18 · Team Ketolak Pacil</p>
+    <h1>ID photo in.<br><span class="soft">Name, birth date and address out.</span></h1>
+    <p class="lead">Banks and apps that verify identity (<b>KYC</b>) still have people retype details from ID photos. This project reads <b>passports, ID cards and driving licences from many countries</b> and returns the three fields as structured data, together with the evidence a reviewer needs to check them.</p>
+    <div class="cta">
+      <a class="btn btn-dark" href="#demo">Try the live demo</a>
+      <a class="btn btn-line" href="https://github.com/maulnite/identity-document-ocr-compfest18">View the code</a>
+    </div>
+  </div>
+  <figure class="hero-visual" aria-label="Example: document in, fields out">
+    <div class="doc-stack">
+      <img src="assets/passport.svg" alt="Synthetic redacted passport specimen">
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <pre class="json"><span class="k">"name"</span>: <span class="v">"■■■■ ■■■■"</span>,
+<span class="k">"birth_date"</span>: <span class="v">"■■-■■-■■■■"</span>,
+<span class="k">"address"</span>: <span class="v">"■■■ ■■ ■■■"</span>,
+<span class="k">"route"</span>: <span class="v">"MRZ_DOCUMENT"</span>,
+<span class="k">"needs_review"</span>: <span class="b">true</span></pre>
+    <figcaption>Synthetic specimen, every personal value redacted. No real identity photo is published anywhere on this site.</figcaption>
+  </figure>
+</section>
+
+<section class="stats wrap" aria-label="Key numbers">
+  <div class="stat"><span class="v">732</span><span class="l">identity photos in the dataset (632 labeled)</span></div>
+  <div class="stat"><span class="v">66.8%</span><span class="l">fields read exactly right (Macro Field EM)</span></div>
+  <div class="stat"><span class="v">26</span><span class="l">experiments, documented in order</span></div>
+  <div class="stat"><span class="v">~3.3 s</span><span class="l">per photo on 2 CPU threads (median)</span></div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="wrap block">
+  <div class="sec-head">
+    <p class="label">01 · The problem</p>
+    <h2>Reading text is easy. Knowing which text is the name is not.</h2>
+  </div>
+  <div class="cols3">
+    <article class="card">
+      <h3>Many layouts</h3>
+      <p>Malaysian MyKad, European driving licences, Chilean and Czech IDs, permits, passports. <b>Every document puts the name somewhere else</b>, sometimes in two scripts.</p>
+    </article>
+    <article class="card">
+      <h3>Messy photos</h3>
+      <p>Phone photos on a table, glare, blur, tilted cards, dark rooms. <b>OCR misreads characters</b> and a single wrong letter makes a field wrong.</p>
+    </article>
+    <article class="card">
+      <h3>Wrong is costly</h3>
+      <p>In KYC a confident wrong answer is worse than "please check". So the output <b>always says why it should be reviewed</b>, instead of pretending to be sure.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 3 · HOW IT WORKS -->
+<section id="how" class="wrap block">
+  <div class="sec-head">
+    <p class="label">02 · How it works</p>
+    <h2>Five steps from photo to fields</h2>
+    <p class="sub">Click a step to see what happens there, in plain words and in technical terms.</p>
+  </div>
+  <div class="pipeline" role="tablist">
+    <button class="step active" data-step="0" role="tab">1 · Clean the photo</button>
+    <button class="step" data-step="1" role="tab">2 · Find & read text</button>
+    <button class="step" data-step="2" role="tab">3 · Recognise the document</button>
+    <button class="step" data-step="3" role="tab">4 · Pick the fields</button>
+    <button class="step" data-step="4" role="tab">5 · Fields + evidence</button>
+  </div>
+  <div class="step-panel card" id="stepPanel" aria-live="polite"></div>
+</section>
+
+<!-- 4 · RESULTS -->
+<section id="results" class="wrap block">
+  <div class="sec-head">
+    <p class="label">03 · Results</p>
+    <h2>How often each field comes out exactly right</h2>
+    <p class="sub">Evaluated on <b>632 labeled photos</b>. A field only counts if every character matches the label (exact match).</p>
+  </div>
+
+  <div class="results-grid">
+    <article class="card chart-card">
+      <div class="chart-head">
+        <h3>Exact match per field</h3>
+        <div class="seg" role="group" aria-label="Address scope">
+          <button class="on" data-addr="all">Address: all rows</button>
+          <button data-addr="present">Address: only rows that have one</button>
+        </div>
+      </div>
+      <div id="fieldChart" class="hbars"></div>
+      <p class="note" id="addrNote"></p>
+    </article>
+
+    <article class="card chart-card">
+      <div class="chart-head"><h3>Each refinement stage, kept only if it helped</h3></div>
+      <div id="stageChart" class="stage-chart"></div>
+      <p class="note">Macro Field EM after each of the five reproduced stages. A stage was <b>released only if it passed a held-out non-regression check</b>.</p>
+    </article>
+  </div>
+
+  <div class="cols2 honest">
+    <article class="card">
+      <h3>Read these numbers honestly</h3>
+      <ul>
+        <li>The 66.8% research result uses <b>other photos of the same person</b> (known peer groups) to vote on names and dates. It is not a score on never-seen identities.</li>
+        <li>Only <b>37.7%</b> of documents have all three fields exactly right at once.</li>
+        <li>Names on the <b>147 unknown-layout photos are never exact (0%)</b>. Peer voting makes them closer, not correct.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>The image-only path, measured separately</h3>
+      <p>The rebuilt pipeline that runs straight from a photo (the one in the demo) was checked on <b>24 evenly spaced photos</b>: <b>59.7%</b> Macro Field EM, 16.7% full record, about <b>3.3 s</b> median per photo on 2 CPU threads.</p>
+      <p class="muted">Different OCR, no card localisation, no peer voting. So this is a smoke test of the working path, not a "better" or "worse" number than the research table.</p>
+    </article>
+  </div>
+  <details class="table-view">
+    <summary>Show all numbers as a table</summary>
+    <table>
+      <thead><tr><th>Metric</th><th>Research reproduction (632)</th><th>Image-only diagnostic (24)</th></tr></thead>
+      <tbody>
+        <tr><td>Name exact match</td><td>46.20%</td><td>41.67%</td></tr>
+        <tr><td>Date of birth exact match</td><td>70.41%</td><td>58.33%</td></tr>
+        <tr><td>Address exact match, all rows</td><td>83.70%</td><td>79.17%</td></tr>
+        <tr><td>Address exact match, address-present rows</td><td>25.00% (112 rows)</td><td>0.00% (5 rows)</td></tr>
+        <tr><td>Macro Field EM</td><td>66.77%</td><td>59.72%</td></tr>
+        <tr><td>Full record exact match</td><td>37.66%</td><td>16.67%</td></tr>
+        <tr><td>Normalized edit similarity</td><td>81.28%</td><td>66.85%</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<!-- 5 · EXPERIMENT JOURNEY -->
+<section id="journey" class="wrap block">
+  <div class="sec-head">
+    <p class="label">04 · Experiments</p>
+    <h2>26 experiments, including the ones that did not make it</h2>
+    <p class="sub">The path from a first OCR baseline to the final release. Filter by what happened to each idea.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter experiments">
+    <button class="on" data-f="all">All 26</button>
+    <button data-f="reproduced">Reproduced in the package</button>
+    <button data-f="frozen_inputs">Frozen inputs</button>
+    <button data-f="historical_source">Explored, kept as history</button>
+  </div>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<!-- 6 · ENGINEERING -->
+<section id="engineering" class="wrap block">
+  <div class="sec-head">
+    <p class="label">05 · Engineering</p>
+    <h2>Built so someone else can run it and get the same answer</h2>
+  </div>
+  <div class="cols3">
+    <article class="card"><h3>Installable package + CLI</h3><p><code>identity-ocr infer photo.jpg</code> runs the whole image-only path. Research replay, evaluation and audit are separate commands.</p></article>
+    <article class="card"><h3>Exact reproduction</h3><p>The research release is rebuilt end to end: all <b>732 rows × 100 columns match</b> the archived result. Every run writes input hashes, seeds and stage metrics.</p></article>
+    <article class="card"><h3>Pinned models</h3><p>PP-OCRv6 weights are downloaded from the official model store and <b>checked with SHA-256</b>. The trained name ranker ships with its feature schema and validation.</p></article>
+    <article class="card"><h3>Tests</h3><p>Unit tests cover metrics, MRZ check digits, peer self-exclusion, model reload and data boundaries. Tests that need private data skip cleanly.</p></article>
+    <article class="card"><h3>No label leakage</h3><p>Image-only inference never opens labels, reference predictions or identity groups. Ground truth is joined <b>only after</b> prediction, in the evaluation runner.</p></article>
+    <article class="card"><h3>Privacy first</h3><p>Identity photos and labels are <b>not published</b>. They were removed from the repository and its history; only synthetic, redacted specimens remain.</p></article>
+  </div>
+</section>
+
+<!-- 7 · DEMO -->
+<section id="demo" class="wrap block">
+  <div class="sec-head">
+    <p class="label">06 · Live demo</p>
+    <h2>Try it yourself</h2>
+    <p class="sub">Pick a synthetic specimen or upload a document you are allowed to process, then press <b>Read document</b>. It runs the real image-only pipeline on a small CPU server. <b>Please do not upload your real ID.</b></p>
+  </div>
+  <div class="demo-grid">
+    <div class="card demo-in">
+      <p class="label">1 · Choose an image</p>
+      <div class="specimens" id="specimens">
+        <button type="button" data-src="examples/passport_specimen.png"><img src="examples/passport_specimen.png" alt=""><span>Passport</span></button>
+        <button type="button" data-src="examples/id_card_photo.jpg"><img src="examples/id_card_photo.jpg" alt=""><span>ID card, phone photo</span></button>
+        <button type="button" data-src="examples/resident_card_specimen.png"><img src="examples/resident_card_specimen.png" alt=""><span>Card without MRZ</span></button>
+      </div>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" hidden>
+        <span><b>Or upload your own</b> · drag an image here or click · max 8 MB</span>
+      </label>
+      <p class="label">2 · Preprocessing</p>
+      <div class="seg" id="prep" role="group" aria-label="Preprocessing">
+        <button class="on" data-v="raw">Raw</button>
+        <button data-v="auto">Auto</button>
+        <button data-v="gray">Gray</button>
+        <button data-v="gray_clahe">Gray + CLAHE</button>
+      </div>
+      <p class="hint">Auto boosts contrast (CLAHE) for dark or low-contrast photos.</p>
+      <button class="btn btn-dark run" id="run" disabled>Read document</button>
+      <p class="hint" id="status">Choose an image to start.</p>
+    </div>
+    <div class="card demo-out" id="out">
+      <div class="canvas-wrap"><canvas id="canvas" width="800" height="500"></canvas>
+        <div class="placeholder" id="placeholder">The image and every text box the model finds will appear here.</div>
+        <div class="busy" id="busy"><div class="spin"></div><span id="busyText">Reading…</span></div>
+      </div>
+      <table class="fields" id="fields">
+        <tr><th>Name</th><td data-f="name">—</td></tr>
+        <tr><th>Date of birth</th><td data-f="birth_date">—</td></tr>
+        <tr><th>Address</th><td data-f="address">—</td></tr>
+        <tr><th>Document type</th><td data-f="route_label">—</td></tr>
+      </table>
+      <div class="reasons" id="reasons"></div>
+      <details class="lines"><summary id="linesSum">All text lines</summary><ol id="lines"></ol></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · LIMITS + TEAM -->
+<section class="wrap block cols2">
+  <article class="card">
+    <p class="label">07 · What it cannot do yet</p>
+    <ul>
+      <li>It does <b>not</b> check whether a document is genuine, and has no liveness check.</li>
+      <li>Confidence is not calibrated, so nothing should be auto-approved.</li>
+      <li>Address reconstruction from raw photos is weak.</li>
+      <li>Next: card localisation, better layout routing, targeted field OCR and an identity-disjoint end-to-end test.</li>
+    </ul>
+  </article>
+  <article class="card">
+    <p class="label">08 · Team Ketolak Pacil</p>
+    <ul class="team">
+      <li><b>Orie Abyan Maulana</b><span class="todo">[role to fill in]</span></li>
+      <li><b>Aditya Akbar</b><span><span class="todo">[role to fill in]</span> · <a href="https://github.com/Ditt-A/RobustIdentityCardOCR">VeriID web app</a></span></li>
+      <li><b>Khansa Firyal Adiila</b><span class="todo">[role to fill in]</span></li>
+    </ul>
+    <p class="muted">Final project, Data Science Academy COMPFEST 18.</p>
+  </article>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>Identity Document OCR · Ketolak Pacil · COMPFEST 18</span>
+  <span><a href="https://github.com/maulnite/identity-document-ocr-compfest18">GitHub</a> · <a href="#demo">Demo</a></span>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="app.js?v=3"></script>
+</body>
+</html>

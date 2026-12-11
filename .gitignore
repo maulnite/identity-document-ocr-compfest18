@@ -16,6 +16,9 @@ pipeline/cache*/
 *.jpeg
 *.png
 !docs/assets/*.png
+# Synthetic specimens for the web demo (fictional ICAO "Utopia" data, see web/make_examples.py).
+!web/static/examples/*.png
+!web/static/examples/*.jpg
 # Notebook runs can write identity data and figures.
 **/pipeline_driven_eda/
 **/ocr_identity_similarity_ablation/
