@@ -150,7 +150,7 @@ document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", (
 /* ---------- live demo ----------
    Online (GitHub Pages) the page calls the Hugging Face Space through the Gradio JS client.
    When served by web/server.py (local preview) it uses the same-origin /api instead. */
-const SPACE = "maulnite/identity-document-ocr";
+const SPACE_URL = "https://maulnite-identity-document-ocr.hf.space";
 let backend = null;
 async function pickBackend() {
   if (backend) return backend;
@@ -160,7 +160,6 @@ async function pickBackend() {
   } catch (e) { /* static hosting */ }
   return (backend = "space");
 }
-let spaceClient = null;
 async function readDocument(blob, prep) {
   if ((await pickBackend()) === "local") {
     const form = new FormData();
@@ -170,10 +169,27 @@ async function readDocument(blob, prep) {
     if (!r.ok) throw new Error(data.detail || `Server error ${r.status}`);
     return data;
   }
-  const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client@1/dist/index.min.js");
-  spaceClient = spaceClient || await Client.connect(SPACE);
-  const res = await spaceClient.predict("/read", { image: handle_file(blob), preprocess: prep });
-  return res.data[0];
+  // Plain Gradio REST API (no cookies, so cross-origin calls from GitHub Pages are allowed).
+  const up = new FormData();
+  up.append("files", blob, "image.png");
+  const ur = await fetch(`${SPACE_URL}/gradio_api/upload`, { method: "POST", body: up });
+  if (!ur.ok) throw new Error(`upload failed (${ur.status})`);
+  const [path] = await ur.json();
+  const cr = await fetch(`${SPACE_URL}/gradio_api/call/read`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ data: [{ path, meta: { _type: "gradio.FileData" } }, prep] }),
+  });
+  if (!cr.ok) throw new Error(`request failed (${cr.status})`);
+  const { event_id } = await cr.json();
+  const text = await (await fetch(`${SPACE_URL}/gradio_api/call/read/${event_id}`)).text();
+  const done = text.match(/event: complete\ndata: (.*)/);
+  if (!done) {
+    const err = text.match(/event: error\ndata: (.*)/);
+    let msg = "the OCR server did not return a result";
+    try { msg = JSON.parse(err[1]) || msg; } catch (e) { /* keep default */ }
+    throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+  }
+  return JSON.parse(done[1])[0];
 }
 
 (function demo() {
