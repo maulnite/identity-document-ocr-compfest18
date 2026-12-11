@@ -1,7 +1,7 @@
 """Hugging Face Space (Gradio SDK, ZeroGPU free tier): OCR backend for the project page.
 
 The project page (GitHub Pages) calls the `/read` endpoint of this Space through the
-Gradio JavaScript client. The OCR itself is ONNX Runtime on CPU, so it runs in the
+Gradio REST API. The OCR itself is ONNX Runtime on CPU, so it runs in the
 main process and does not use GPU quota. Uploads are handled for one request only and
 are not stored or logged.
 """
