@@ -34,3 +34,11 @@ Pytest sanitization: **15 passed, 1 skipped**. Tiga curated notebooks berhasil d
 [Audit detail](release_audit.json) mencatat SHA-256, CRC, nested member inventory, identity-literal detection, dan numeric model storage checks. Master ZIP diperiksa dari existing backup yang SHA-256-nya identik dengan GitHub Release digest. Asset lain diunduh untuk audit. Tidak ada asset dihapus, diganti, atau diupload.
 
 **Force-push saja tidak membersihkan ketiga raw-data Release assets tersebut.** Tugas ini berhenti sebelum remote history rewrite dan perubahan Release, sesuai instruksi pemilik.
+
+## Riwayat baru: hasil verification
+
+Pada seluruh rewritten refs: `git log --all` untuk 904 paths yang tidak dipertahankan menghasilkan **0 match**. Tiga notebook aktif hanya mempunyai versi baru tanpa output. Literal `git grep` atas 20 nama dari ground truth dan 20 nomor identitas dari retained OCR menghasilkan **0 match**; positive control pada original history menemukan 92 file-version matches.
+
+Scan tambahan melakukan Unicode/whitespace normalization pada 129 nama, 105 alamat, dan 179 nomor identitas (413 pola), termasuk JSON-decoded notebook strings dan commit messages: **0 match**. Ground-truth CSV tidak mempunyai kolom nomor identitas; pola nomor diambil hanya dari OCR text privat, bukan geometry/confidence numbers. Literal pribadi tidak ditulis ke public report.
+
+Tidak ada JPG/JPEG, raw Parquet/XLSX/PDF/ZIP, compiled Python, raw JSONL, atau path `original_project/` pada rewritten reachable history. Kedua learned rankers diperiksa sebagai numeric-feature models. Lihat [verification.json](verification.json).

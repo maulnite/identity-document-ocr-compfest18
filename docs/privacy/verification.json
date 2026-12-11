@@ -1,0 +1,56 @@
+{
+  "verified_at_utc": "2026-12-11T11:20:24.809685+00:00",
+  "status": "passed",
+  "scope": "Local rewritten refs only; remote and GitHub Releases unchanged.",
+  "commit_checked": "b10ff8ca9eb062dcbedefb3481ae2f0061ba13e3",
+  "reachable_commits": 7,
+  "historical_paths_checked": 239,
+  "historical_blobs_checked": 198,
+  "removed_paths": 904,
+  "removed_paths_remaining": 0,
+  "git_log_all_removed_paths_matches": 0,
+  "git_grep": {
+    "match_count": 0,
+    "patterns": 40,
+    "pattern_types": {
+      "identity_number": 20,
+      "name": 20
+    },
+    "all_reachable_commits": true,
+    "binary_as_text": true,
+    "positive_control_original_history_matching_files": 92
+  },
+  "normalized_identity_scan": {
+    "match_count": 0,
+    "patterns": 413,
+    "pattern_types": {
+      "identity_number": 179,
+      "name": 129,
+      "address": 105
+    },
+    "unicode_and_whitespace_normalized": true,
+    "commit_messages_checked": true
+  },
+  "clean_notebook_blob_versions": 3,
+  "sensitive_binary_extensions_remaining": 0,
+  "numeric_rankers_checked": 2,
+  "identity_number_pattern_source": "Private retained OCR text; ground_truth.csv has no identity-number column. Names/addresses come from ground truth; literal values are not published.",
+  "pytest": {
+    "passed": 15,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "Private dataset/evidence deliberately excluded"
+  },
+  "notebooks": {
+    "executed_without_private_data": 3,
+    "executed_code_cells": 9,
+    "tracked_outputs": 0
+  },
+  "samples": {
+    "count": 3,
+    "format": "SVG",
+    "synthetic_specimens": true,
+    "embedded_real_images": 0,
+    "opaque_personal_field_blocks": true
+  }
+}
