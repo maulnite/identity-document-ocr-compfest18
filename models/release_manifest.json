@@ -293,8 +293,10 @@
           "bytes": 357,
           "sha256": "b257d797e3b858ae6dca023304c2a584a647fbd1f5d3b8b1df2cd3a2d943c456"
         }
-      ]
+      ],
+      "public_availability": "removed_for_privacy"
     }
   ],
-  "verification": "local ZIP CRC and source SHA-256 passed"
+  "verification": "local ZIP CRC and source SHA-256 passed",
+  "publication_policy": "Original archive and per-person reproduction outputs are private and are not published; old raw-data Release assets were removed by the owner."
 }

@@ -52,5 +52,7 @@
     "synthetic_specimens": true,
     "embedded_real_images": 0,
     "opaque_personal_field_blocks": true
-  }
+  },
+  "record_type": "Pre-publication local verification snapshot",
+  "current_report": "publication_verification.json"
 }

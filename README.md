@@ -87,6 +87,12 @@ Ketiga contoh adalah **ilustrasi SPECIMEN sintetis**. Wajah dan seluruh fields p
 
 Notebook tracked disimpan **tanpa outputs, execution counts, attachments, atau widget state**. `python scripts/run_notebooks.py` menyimpan executed copies hanya ke ignored `artifacts/runs/notebooks/`. Sebelum commit, jalankan `python scripts/sanitize_notebooks.py`.
 
+## Kebijakan arsip dan Release
+
+Arsip asli dan output reproduksi tidak dipublikasikan karena berisi data pribadi. `FINAL.PROJECT.DSA.COMPFEST.18.zip`, `reproduction_artifacts.zip`, dan `reproduced_outputs.zip` telah dihapus dari GitHub Releases oleh pemilik proyek. Tag `archive-v1` tetap ada sebagai penanda riwayat yang sudah disanitasi; tag tersebut bukan public dataset download.
+
+Private recovery menggunakan backup lokal yang berhak diakses. `portfolio_models.zip` hanya berisi model numerik/pretrained weights dan metadata yang telah diaudit. Checksum/manifests lama merupakan provenance historis, bukan petunjuk untuk mengunduh data pribadi. [Status publikasi dan verification](docs/privacy/REPORT.md).
+
 ## Struktur
 
 ```text

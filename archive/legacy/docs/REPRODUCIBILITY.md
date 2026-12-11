@@ -1,3 +1,5 @@
+> Catatan legacy: paths dan commands lama di bawah bukan public quickstart; gunakan panduan aktif.
+
 # Reproducibility
 
 ## Jalur yang didukung
@@ -23,30 +25,11 @@ python -m pip install -r pipeline/requirements.txt
 
 Tidak perlu memasang PyTorch, PaddleOCR, atau OpenCV untuk V27/V28 downstream chain. Jangan mengganti packages shared environment untuk mengikuti notebook historical.
 
-## 2. Sumber lengkap dalam repository
+## 2. Private input lokal
 
-Clone repository sudah menyediakan `original_project/` lengkap. Dari root repository, jalankan:
+Arsip asli dan output reproduksi tidak dipublikasikan karena berisi data pribadi. `FINAL.PROJECT.DSA.COMPFEST.18.zip`, `reproduction_artifacts.zip`, dan `reproduced_outputs.zip` telah dihapus dari GitHub Releases oleh pemilik proyek. Tag `archive-v1` tetap ada sebagai penanda riwayat yang sudah disanitasi; tag tersebut bukan public dataset download.
 
-```bash
-python tools/prepare_private_artifacts.py
-```
-
-Tidak ada input tambahan yang harus diambil dari server lama. Helper menggunakan `original_project/` sebagai default source. Jika ingin memulihkan langsung dari master ZIP pada Release, contoh berikut dijalankan pada folder yang menyimpan ZIP utama, bukan pada root repository:
-
-```bash
-python -m zipfile -e 'FINAL.PROJECT.DSA.COMPFEST.18.zip' .
-python -m zipfile -e 'FINAL PROJECT DSA COMPFEST 18/v27-28.zip' 'FINAL PROJECT DSA COMPFEST 18/v27-28'
-```
-
-Untuk mempelajari historical sources secara terpisah, `v3-27.zip` dapat diekstrak ke subfolder `v3-27/`. Source tersebut sudah tersedia di `pipeline/` repository sehingga tidak wajib untuk final reproduction.
-
-Kembali ke root repository:
-
-```bash
-python tools/prepare_private_artifacts.py --source '/absolute/path/FINAL PROJECT DSA COMPFEST 18'
-```
-
-Helper menyalin input/reference tables ke working locations yang diabaikan Git dan mengambil embedded ZIP dari original final notebook menggunakan AST literal parsing. Original notebook source tidak dieksekusi. Helper tidak menimpa file berbeda, tidak mengunduh models, dan tidak melakukan upload. Nama script/folder `private` berasal dari packaging awal; seluruh original inputs sekarang tersedia di repository.
+Clone public tidak menyertakan `original_project/` atau embedded evidence. Legacy runner di bawah hanya berlaku jika pemilik menyiapkan authorized private backup secara lokal. Gunakan [panduan aktif](../../../docs/REPRODUCIBILITY.md) serta [dataset setup](../../../docs/DATASET.md) untuk package/CLI yang sekarang didukung. Private predictions dan executed notebook copies harus tetap di ignored local directories.
 
 ## 3. Reproduksi V27
 
@@ -116,4 +99,4 @@ Ablation tidak dijalankan ulang di sini. Angka pada [Experiments](EXPERIMENTS.md
 | Raw OCR unavailable pada historical script | Portable core tidak menyediakan full development API |
 | Ground truth CSV terlihat banyak missing fields | Gunakan unwrapping pada [Dataset](DATASET.md) atau normalized frozen labels |
 | EDA tidak menemukan images | Set `OCR_DATASET_DIR` ke dataset asli |
-| Preview notebook besar tidak tersedia | Unduh `.ipynb` dari repository atau Release dan buka di Jupyter; executed outputs tersimpan dalam file |
+| Notebook/evidence historis tidak tersedia | Gunakan private backup yang berhak diakses; public notebooks sekarang tanpa output |

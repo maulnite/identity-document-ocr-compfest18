@@ -26,7 +26,7 @@ Tidak. Lima tahap akhir pernah direproduksi dari frozen private evidence. Urutan
 
 ## Bolehkah mengambil dataset dari Release lama?
 
-Release lama pernah memuat data pribadi dan bukan public dataset distribution. Release assets tidak diubah dalam tugas sanitization ini; temuan dan tindakan lanjutan dicatat dalam [cleanup report](privacy/REPORT.md). Gunakan hanya backup privat yang berhak diakses.
+Arsip asli dan output reproduksi tidak dipublikasikan karena berisi data pribadi. `FINAL.PROJECT.DSA.COMPFEST.18.zip`, `reproduction_artifacts.zip`, dan `reproduced_outputs.zip` telah dihapus dari GitHub Releases oleh pemilik proyek. Tag `archive-v1` tetap ada sebagai penanda riwayat yang sudah disanitasi; tag tersebut bukan public dataset download. Gunakan hanya backup privat yang berhak diakses; jangan memakai working copy dengan riwayat lama untuk push. Lihat [cleanup report](privacy/REPORT.md).
 
 ## Apakah skor research sama dengan raw-image performance?
 

@@ -1,0 +1,50 @@
+{
+  "verified_at_utc": "2026-12-11T12:32:33.588808+00:00",
+  "status": "passed",
+  "scope": "Fresh full clone from GitHub after authorized atomic publication.",
+  "commit_checked": "6fc4ede61ca6b9f0a935235c68c0a2df7651a77c",
+  "reachable_commits": 8,
+  "historical_paths_checked": 240,
+  "historical_blobs_checked": 200,
+  "removed_paths": 904,
+  "removed_paths_remaining": 0,
+  "git_log_all_removed_paths_matches": 0,
+  "git_grep": {
+    "match_count": 0,
+    "patterns": 40,
+    "pattern_types": {
+      "identity_number": 20,
+      "name": 20
+    },
+    "all_reachable_commits": true,
+    "binary_as_text": true,
+    "positive_control_original_history_matching_files": 92
+  },
+  "normalized_identity_scan": {
+    "match_count": 0,
+    "patterns": 413,
+    "pattern_types": {
+      "address": 105,
+      "name": 129,
+      "identity_number": 179
+    },
+    "unicode_and_whitespace_normalized": true,
+    "commit_messages_checked": true
+  },
+  "clean_notebook_blob_versions": 3,
+  "sensitive_binary_extensions_remaining": 0,
+  "numeric_rankers_checked": 2,
+  "identity_number_pattern_source": "Private retained OCR text; ground_truth.csv has no identity-number column. Names/addresses come from ground truth; literal values are not published.",
+  "phase": "Fresh GitHub clone after successful authorized atomic push; documentation follow-up uses a normal push.",
+  "pytest": {
+    "passed": 15,
+    "skipped": 1,
+    "failed": 0
+  },
+  "sensitive_release_assets_removed_by_owner": [
+    "archive-v1/FINAL.PROJECT.DSA.COMPFEST.18.zip",
+    "archive-v1/reproduction_artifacts.zip",
+    "portfolio-models/reproduced_outputs.zip"
+  ],
+  "old_worktrees_origin_removed": 3
+}

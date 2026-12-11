@@ -1,3 +1,5 @@
+> Ini inventory historis **private archive**, bukan daftar file yang tersedia pada public checkout.
+
 # Panduan seluruh isi arsip
 
 ZIP utama: `FINAL PROJECT DSA COMPFEST 18.zip` (386.952.264 bytes). Arsip berisi 748 entries termasuk directory entries, dengan 395.502.559 bytes uncompressed sebelum nested archives diekstrak.
@@ -23,7 +25,7 @@ ZIP utama: `FINAL PROJECT DSA COMPFEST 18.zip` (386.952.264 bytes). Arsip berisi
 
 Satu code cell notebook final menyimpan ZIP sebagai string `_BUNDLE_B64`. Bundle ini memuat **33 files**, dengan 10.005.812 bytes uncompressed: prediction tables, OCR tables, selected source, reports, development timeline, source inventory, tujuh visual examples, dan `MANIFEST.json` berisi hash untuk 32 artifacts.
 
-Notebook yang tampak mandiri tersebut sebenarnya melakukan artifact restoration dan analysis. Original notebook beserta `_BUNDLE_B64` dipertahankan utuh di `original_project/output/`. Salinan yang disesuaikan di `notebooks/` membaca ZIP dari working copy `data/private/embedded_evidence.zip`; helper dapat memulihkannya dari original notebook dalam repository.
+Notebook yang tampak mandiri tersebut sebenarnya melakukan artifact restoration dan analysis. Original notebook beserta `_BUNDLE_B64` dipertahankan hanya pada private backup; payload tersebut tidak ada di public repository. Legacy helper membutuhkan original notebook privat yang berhak diakses.
 
 ## `v3-27.zip`
 
@@ -31,7 +33,7 @@ Menyimpan 18 historical phase wrappers di `scripts/` beserta `_phase_runner.py`,
 
 Historical wrappers bergantung pada full implementation `identity_ocr_compfest18.py` dari workspace development. Portable core yang tersedia dalam ZIP kedua hanya mendukung final downstream chain. Menganggap seluruh phase wrappers langsung runnable akan menghasilkan panduan yang keliru.
 
-Python bytecode dan `.ipynb_checkpoints` adalah artifacts runtime. Semuanya dipertahankan dalam snapshot `original_project/` dan ZIP asli untuk kelengkapan arsip, meskipun tidak diperlukan untuk reproduction.
+Python bytecode dan `.ipynb_checkpoints` adalah artifacts runtime. Semuanya hanya dipertahankan dalam private backup untuk kelengkapan arsip, meskipun tidak diperlukan untuk reproduction.
 
 ## `v27-28.zip`
 
@@ -55,7 +57,7 @@ Bundle juga menyimpan V28 released/candidate outputs, validation summaries, audi
 
 Presentasi menghubungkan business problem, EDA, core architecture, contoh field traceability, validation, bottleneck, dan deployment recommendations. Appendix memuat label distribution, quality audit, routing, preprocessing, OCR transcript, split diagnostics, metric formulas, runtime configuration, Unknown Route, serta pemilihan OCR engines. Sebagian appendix berupa gambar; text extraction saja tidak mewakili seluruh visual isinya.
 
-Seluruh PDF, raw dataset, original executed notebooks, dan nested ZIPs tersedia dalam `original_project/` pada repository public. Contoh identitas dan OCR transcripts di dalam materi asli ikut dipertahankan. ZIP utama byte-identical juga tersedia melalui Release `archive-v1`.
+Arsip asli dan output reproduksi tidak dipublikasikan karena berisi data pribadi. `FINAL.PROJECT.DSA.COMPFEST.18.zip`, `reproduction_artifacts.zip`, dan `reproduced_outputs.zip` telah dihapus dari GitHub Releases oleh pemilik proyek. Tag `archive-v1` tetap ada sebagai penanda riwayat yang sudah disanitasi; tag tersebut bukan public dataset download.
 
 ## Penelusuran file
 

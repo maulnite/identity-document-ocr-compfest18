@@ -86,7 +86,8 @@
         }
       ],
       "numerical_model_checks": [],
-      "release": "archive-v1"
+      "release": "archive-v1",
+      "current_public_availability": "removed_for_privacy"
     },
     {
       "filename": "reproduction_artifacts.zip",
@@ -260,7 +261,8 @@
         }
       ],
       "numerical_model_checks": [],
-      "release": "archive-v1"
+      "release": "archive-v1",
+      "current_public_availability": "removed_for_privacy"
     },
     {
       "filename": "reproduced_outputs.zip",
@@ -364,7 +366,8 @@
         }
       ],
       "numerical_model_checks": [],
-      "release": "portfolio-models"
+      "release": "portfolio-models",
+      "current_public_availability": "removed_for_privacy"
     },
     {
       "filename": "portfolio_models.zip",
@@ -396,7 +399,8 @@
           "stored_training_strings": false
         }
       ],
-      "release": "portfolio-models"
+      "release": "portfolio-models",
+      "current_public_availability": "retained"
     },
     {
       "filename": "recovery_verification.zip",
@@ -414,9 +418,12 @@
       "payload_examples": [],
       "identity_literal_members": [],
       "numerical_model_checks": [],
-      "release": "portfolio-models"
+      "release": "portfolio-models",
+      "current_public_availability": "retained"
     }
   ],
   "release_mutations": false,
-  "method": "Release size/SHA-256 verified against GitHub metadata; ZIP CRC/nested members inspected; text compared against private identity literals; learned model feature storage checked. Master ZIP audited from an existing local backup with exactly the same GitHub Release SHA-256."
+  "method": "Release size/SHA-256 verified against GitHub metadata; ZIP CRC/nested members inspected; text compared against private identity literals; learned model feature storage checked. Master ZIP audited from an existing local backup with exactly the same GitHub Release SHA-256.",
+  "audit_phase": "Historical forensic audit before owner removed the sensitive Release assets.",
+  "release_mutations_by_agent": false
 }

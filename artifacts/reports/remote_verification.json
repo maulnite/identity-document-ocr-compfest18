@@ -13,7 +13,8 @@
       "sha256": "4bddc8244d885c4da2a31562bfd54260f1360efd86cf3ebc74bd38e6ab73ceea",
       "bytes": 13590602,
       "verified_members": 48,
-      "verification": "passed"
+      "verification": "passed",
+      "public_availability": "removed_for_privacy"
     }
   ],
   "offline_recovery": {
@@ -54,5 +55,6 @@
   "github_actions": {
     "status": "template_only",
     "reason": "Publishing OAuth access lacks workflow scope; no remote CI run is claimed."
-  }
+  },
+  "publication_policy": "Original archive and per-person reproduction outputs are private and are not published; old raw-data Release assets were removed by the owner."
 }

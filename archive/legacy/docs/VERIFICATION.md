@@ -1,3 +1,5 @@
+> Verification historis sebelum sanitization. Dataset, executed outputs personal, serta raw Release assets yang disebut di bawah tidak lagi dipublikasikan. Untuk keadaan sekarang gunakan [publication verification](../../../docs/privacy/publication_verification.json).
+
 # Verifikasi lokal
 
 Verifikasi dilakukan pada **10 November 2026** dalam virtual environment proyek yang terpisah, menggunakan Python 3.10.4. Original archive dan extracted source tidak dimodifikasi.
@@ -15,8 +17,8 @@ Verifikasi dilakukan pada **10 November 2026** dalam virtual environment proyek 
 | Final public notebook, seluruh 58 code cells | PASS; dijalankan dari external private evidence ZIP |
 | Public notebook format | PASS; ketiga notebook valid menurut nbformat |
 | Source syntax | PASS; historical Python source dan code cells ketiga public notebooks dapat di-parse |
-| Public notebook outputs | Final execution serta retained EDA/ablation analytical outputs disertakan |
-| Complete original material | Diarsipkan byte-identical di `original_project/`; lihat [Backup](BACKUP.md) |
+| Historical notebook outputs | Hanya dipertahankan privat; tracked notebooks sekarang tanpa output |
+| Complete original material | Diarsipkan privat di luar working copy; lihat [Backup](BACKUP.md) |
 | Fresh clone recovery dari GitHub | PASS; seluruh original hashes, preparation, V27/V28, metrics, dan final notebook |
 | Release assets diunduh ulang | PASS; SHA-256 kedua ZIP, ZIP CRC, dan 98 snapshot member hashes |
 
