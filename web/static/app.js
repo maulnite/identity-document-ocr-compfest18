@@ -147,7 +147,35 @@ document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", (
   tl.querySelectorAll(".tl").forEach(li => li.classList.toggle("hide", b.dataset.f !== "all" && li.dataset.st !== b.dataset.f));
 }));
 
-/* ---------- live demo (talks to /api on the same server) ---------- */
+/* ---------- live demo ----------
+   Online (GitHub Pages) the page calls the Hugging Face Space through the Gradio JS client.
+   When served by web/server.py (local preview) it uses the same-origin /api instead. */
+const SPACE = "maulnite/identity-document-ocr";
+let backend = null;
+async function pickBackend() {
+  if (backend) return backend;
+  try {
+    const r = await fetch("api/health", { cache: "no-store" });
+    if (r.ok && (r.headers.get("content-type") || "").includes("json")) return (backend = "local");
+  } catch (e) { /* static hosting */ }
+  return (backend = "space");
+}
+let spaceClient = null;
+async function readDocument(blob, prep) {
+  if ((await pickBackend()) === "local") {
+    const form = new FormData();
+    form.append("image", blob, "image.png"); form.append("preprocess", prep);
+    const r = await fetch("api/read", { method: "POST", body: form });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.detail || `Server error ${r.status}`);
+    return data;
+  }
+  const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client@1/dist/index.min.js");
+  spaceClient = spaceClient || await Client.connect(SPACE);
+  const res = await spaceClient.predict("/read", { image: handle_file(blob), preprocess: prep });
+  return res.data[0];
+}
+
 (function demo() {
   const $ = id => document.getElementById(id);
   const run = $("run"), status = $("status"), canvas = $("canvas"), ctx = canvas.getContext("2d");
@@ -215,12 +243,7 @@ document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", (
       busyText.innerHTML = `Reading the document… ${s}s<br><small style="font-weight:500">Free CPU server: a run can take up to a minute, longer if the server was asleep.</small>`;
     }, 500);
     try {
-      const form = new FormData();
-      form.append("image", blob, "image.png"); form.append("preprocess", prep);
-      const r = await fetch("api/read", { method: "POST", body: form });
-      if (r.status === 404 || r.status === 405 || r.status === 501) throw new Error("The OCR server is not running here. This page only shows the demo when it is served by web/server.py.");
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(data.detail || `Server error ${r.status}`);
+      const data = await readDocument(blob, prep);
       window._srvW = data.width;
       draw(data.lines);
       document.querySelectorAll("#fields td").forEach(td => {
@@ -231,7 +254,7 @@ document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", (
       $("lines").innerHTML = data.lines.map(l => `<li>${l.text.replace(/</g, "&lt;")} <span>${l.confidence.toFixed(2)}</span></li>`).join("");
       status.textContent = `Done: ${data.lines.length} text lines in ${(data.latency_ms / 1000).toFixed(1)} s of model time.`;
     } catch (e) {
-      status.textContent = e.message === "Failed to fetch" ? "Could not reach the OCR server." : e.message;
+      status.textContent = (e && e.message === "Failed to fetch") ? "Could not reach the OCR server." : ("Something went wrong: " + ((e && (e.message || e.title)) || "the OCR server did not answer") + ". If the server was asleep, try again in a minute.");
     } finally {
       clearInterval(timer); busy.classList.remove("on"); run.disabled = false;
     }

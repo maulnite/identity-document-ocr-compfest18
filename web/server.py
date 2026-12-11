@@ -53,9 +53,13 @@ def _load() -> None:
         _ready.set()
 
 
+_started = threading.Lock()
+
+
 @app.on_event("startup")
 def _start_loading() -> None:
-    threading.Thread(target=_load, daemon=True).start()
+    if _started.acquire(blocking=False):
+        threading.Thread(target=_load, daemon=True).start()
 
 
 @app.get("/api/health")
@@ -76,7 +80,16 @@ def read_document(image: UploadFile = File(...), preprocess: str = Form("raw")) 
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError):
         raise HTTPException(400, "This file is not an image we can read.")
 
-    if not _ready.wait(timeout=180) or _pipeline is None:
+    return run_ocr(picture, preprocess)
+
+
+def run_ocr(picture: Image.Image, preprocess: str = "raw") -> dict:
+    """Run the image-only pipeline on a decoded RGB image (shared by the API and the HF Space)."""
+    if preprocess not in PREPROCESS:
+        raise HTTPException(400, "Unknown preprocessing option.")
+    if not _ready.is_set():
+        _start_loading()
+    if not _ready.wait(timeout=300) or _pipeline is None:
         raise HTTPException(503, "The OCR models are still loading. Try again in a minute.")
 
     with _run_lock, tempfile.TemporaryDirectory() as tmp:

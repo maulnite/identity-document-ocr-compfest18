@@ -1,0 +1,4 @@
+identity-document-ocr[ocr] @ git+https://github.com/maulnite/identity-document-ocr-compfest18.git
+fastapi
+python-multipart
+spaces
